@@ -4,9 +4,17 @@ on:
   push:
     branches: ["**"]
   workflow_dispatch:
+  schedule:
+    # Resume the cached 100K-step NumPy training run every 6 hours.
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: read
+
+# Keep scheduled/push training runs sequential so they resume each other's cache.
+concurrency:
+  group: kaden-mini-${{ github.ref }}
+  cancel-in-progress: false
 
 # Set the repository variable KADEN_RUNNER to a 16-GB-or-larger GitHub-hosted
 # runner label if your account has access. ubuntu-latest is the portable default.
@@ -78,7 +86,7 @@ jobs:
           KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
           TOTAL: "100000"
           MAX_SECONDS: "240"
-          BATCH: "2"
+          BATCH: "16"
         shell: bash
         run: |
           start=$(date +%s)
