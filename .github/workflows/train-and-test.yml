@@ -33,7 +33,7 @@ jobs:
   train:
     needs: tests
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -94,7 +94,7 @@ jobs:
             fi
             python train2.py
           done
-          python scripts/write_hard_qa.py
+          python -m scripts.write_hard_qa
       - name: Upload checkpoint and evaluation answers
         if: always() && steps.base.outputs.available == 'true'
         uses: actions/upload-artifact@v4
