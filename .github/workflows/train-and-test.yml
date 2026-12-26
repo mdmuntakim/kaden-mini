@@ -55,7 +55,7 @@ jobs:
       - name: Check training base checkpoint and tbin runtime
         id: base
         env:
-          KADEN_BASE: ${{ vars.KADEN_BASE }}
+          KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
         shell: bash
         run: |
           missing=0
@@ -75,7 +75,7 @@ jobs:
       - name: Resume train2.py until 100,000 steps or five-hour limit
         if: steps.base.outputs.available == 'true'
         env:
-          KADEN_BASE: ${{ vars.KADEN_BASE }}
+          KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
           TOTAL: "100000"
           MAX_SECONDS: "240"
         shell: bash

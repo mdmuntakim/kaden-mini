@@ -5,7 +5,7 @@ from benchmarks.tiny_benchmark_numpy import TinyTransformerNP
 from scripts.tbin_io import read_tbin
 from scripts.train_hwad_10m_grammar import _encode_pairs
 from tokenizer.numpy_bpe import PureBPE
-md,w=read_tbin(os.environ.get('KADEN_BASE','kaden-mini-1.3-10m-q4.tbin'),True)
+md,w=read_tbin(os.environ.get('KADEN_BASE') or 'kaden-mini-1.3-10m-q4.tbin',True)
 bpe=PureBPE.from_gguf_merges(md['tokenizer.ggml.merges'])
 m=TinyTransformerNP(1536,8,288,6,896,128)
 m.params={k:np.asarray(w[k],np.float32).copy() for k in m.params}
