@@ -63,6 +63,8 @@ else:
     step=0
     M={k:np.zeros_like(v) for k,v in m.params.items()};S2={k:np.zeros_like(v) for k,v in m.params.items()}
 t0=time.time();tot=0;c=0
+print(f'[train2] starting at optimizer step {step}/{TOTAL} (budget {os.environ.get("MAX_SECONDS",240)}s)',flush=True)
+last_progress=t0
 while step<TOTAL and time.time()-t0<float(os.environ.get('MAX_SECONDS',240)):
     step+=1
     lr=7e-4*min(1,step/200)*(0.1+0.9*0.5*(1+math.cos(math.pi*step/TOTAL)))
@@ -74,5 +76,10 @@ while step<TOTAL and time.time()-t0<float(os.environ.get('MAX_SECONDS',240)):
         M[k]*=.9;M[k]+=.1*gr;S2[k]*=.98;S2[k]+=.02*gr*gr
         if p.ndim>=2:p*=1-lr*0.02
         p-=lr*(M[k]/(1-.9**step))/(np.sqrt(S2[k]/(1-.98**step))+1e-8)
+    now=time.time()
+    if now-last_progress>=10:
+        print(f'[train2] step {step}/{TOTAL} ({100.0*step/TOTAL:.1f}%) | loss {tot/c:.4f} | {c/(now-t0+1e-9):.2f} steps/s',flush=True)
+        last_progress=now
 pickle.dump((step,m.params,M,S2),open('ck2.pkl','wb'))
-print('step',step,'loss',round(tot/c,3))
+print('step',step,'loss',round(tot/c if c else 0,3),flush=True)
+print(f'[train2] saved checkpoint at step {step}/{TOTAL} | {c} steps this run | {time.time()-t0:.1f}s',flush=True)

@@ -92,6 +92,7 @@ jobs:
               echo "::warning::Five-hour training budget reached at step $step/$TOTAL."
               break
             fi
+            echo "[workflow] resuming optimizer step ${step}/${TOTAL} at $(date -u +%H:%M:%S) UTC (elapsed ${elapsed}s)"
             python train2.py
           done
           python -m scripts.write_hard_qa
