@@ -1,11 +1,11 @@
-name: Kaden Mini CI and training
+name: Kaden Mini CI and 10M training
 
 on:
   push:
     branches: ["**"]
   workflow_dispatch:
   schedule:
-    # Resume cached training sessions every 6 hours until the step targets are reached.
+    # Resume the cached 10M from-scratch training session every 6 hours.
     - cron: "0 */6 * * *"
 
 permissions:
@@ -16,8 +16,7 @@ concurrency:
   group: kaden-mini-${{ github.ref }}
   cancel-in-progress: false
 
-# Set the repository variable KADEN_RUNNER to a 16-GB-or-larger GitHub-hosted
-# runner label if your account has access. ubuntu-latest is the portable default.
+# Set KADEN_RUNNER to a GPU runner label if available; otherwise runs on hosted CPU.
 jobs:
   tests:
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
@@ -48,98 +47,12 @@ jobs:
       - name: Compile Python sources
         run: python -m compileall -q agent model scripts tests
 
-  # Legacy 10M NumPy resume trainer (base .tbin + tbin runtime bundled under kaden-mini/).
-  train:
+  # Active build: from-scratch 10M-parameter tier (configs/tiers/03_10m.yaml).
+  # Runs on hosted ubuntu-latest (CPU) when no GPU runner is configured, and
+  # automatically uses CUDA when KADEN_RUNNER points at a GPU runner.
+  train-from-scratch-10m:
     needs: tests
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 355
-    defaults:
-      run:
-        working-directory: kaden-mini
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install training dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install numpy
-          if compgen -G "wheels/*.whl" > /dev/null; then
-            python -m pip install wheels/*.whl
-          fi
-      - name: Restore resumable NumPy training checkpoint
-        uses: actions/cache@v4
-        with:
-          path: kaden-mini/ck2.pkl
-          key: kaden-mini-ck2-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: kaden-mini-ck2-${{ github.ref_name }}-
-      - name: Check training base checkpoint and tbin runtime
-        id: base
-        env:
-          KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
-        shell: bash
-        run: |
-          missing=0
-          if [ ! -f "${KADEN_BASE:-kaden-mini-1.3-10m-q4.tbin}" ]; then
-            echo "::notice::Training skipped: train2.py requires the base .tbin checkpoint. Add kaden-mini-1.3-10m-q4.tbin or set KADEN_BASE."
-            missing=1
-          fi
-          if ! python -c "import tbin" >/dev/null 2>&1; then
-            echo "::notice::Training skipped: the tbin 1.1.0 wheel is not installed. Add it under wheels/ or install it before train2.py runs."
-            missing=1
-          fi
-          if [ "$missing" -eq 0 ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Resume train2.py until 100,000 steps or five-hour limit
-        if: steps.base.outputs.available == 'true'
-        env:
-          KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
-          TOTAL: "100000"
-          MAX_SECONDS: "240"
-          BATCH: "16"
-        shell: bash
-        run: |
-          start=$(date +%s)
-          while true; do
-            step=$(python -c "import os,pickle; p='ck2.pkl'; print(pickle.load(open(p,'rb'))[0] if os.path.exists(p) else 0)")
-            if [ "$step" -ge "$TOTAL" ]; then
-              echo "Reached $TOTAL optimizer steps."
-              break
-            fi
-            elapsed=$(( $(date +%s) - start ))
-            if [ "$elapsed" -ge 17900 ]; then
-              echo "::warning::Five-hour training budget reached at step $step/$TOTAL."
-              break
-            fi
-            echo "[workflow] resuming optimizer step ${step}/${TOTAL} at $(date -u +%H:%M:%S) UTC (elapsed ${elapsed}s)"
-            python train2.py
-          done
-          step=$(python -c "import os,pickle; p='ck2.pkl'; print(pickle.load(open(p,'rb'))[0] if os.path.exists(p) else 0)")
-          if [ "$step" -ge "$TOTAL" ]; then
-            python -m scripts.write_hard_qa
-          else
-            echo "Skipping hard-QA generation at step ${step}/${TOTAL}; ck2.pkl will be cached and resumed next run."
-          fi
-      - name: Upload checkpoint and evaluation answers
-        if: always() && steps.base.outputs.available == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: kaden-mini-training-output
-          path: |
-            kaden-mini/ck2.pkl
-            kaden-mini/reports/hard_questions_answers.txt
-          if-no-files-found: warn
-
-  # Opt-in from-scratch 10M tier. Configure KADEN_ENABLE_FROM_SCRATCH=true and
-  # KADEN_GPU_RUNNER to a CUDA runner label you actually have access to.
-  train-from-scratch-10m:
-    if: ${{ vars.KADEN_ENABLE_FROM_SCRATCH == 'true' && vars.KADEN_GPU_RUNNER != '' }}
-    needs: tests
-    runs-on: ${{ vars.KADEN_GPU_RUNNER }}
     timeout-minutes: 355
     defaults:
       run:
@@ -156,24 +69,54 @@ jobs:
       - name: Restore resumable 10M training checkpoint
         uses: actions/cache@v4
         with:
-          path: kaden-mini/checkpoints/kaden-10m/last.pt
+          path: |
+            kaden-mini/checkpoints/kaden-10m/last.pt
+            kaden-mini/checkpoints/kaden-10m/train_metrics.jsonl
           key: kaden-10m-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: kaden-10m-${{ github.ref_name }}-
-      - name: Verify GPU and build clean token shards
+      - name: Restore clean token shards
+        id: shard_cache
+        uses: actions/cache@v4
+        with:
+          path: kaden-mini/data/shards
+          key: kaden-10m-shards-${{ hashFiles('kaden-mini/data/hwad1_train.txt', 'kaden-mini/data/hwad1_code_train.txt', 'kaden-mini/data/hwad1_hybrid_train.txt') }}-8192
+      - name: Build clean token shards
+        if: steps.shard_cache.outputs.cache-hit != 'true'
         run: |
-          python -c "import torch; print('CUDA:', torch.cuda.is_available()); assert torch.cuda.is_available(), 'Configured GPU runner has no CUDA device'"
-          python -m scripts.prepare_shards --input data/hwad1_train.txt --input data/hwad1_code_train.txt --input data/hwad1_hybrid_train.txt --out-dir data/shards --vocab-size 8192
-      - name: Train 10M tier with a five-hour wall-clock budget
+          python -m scripts.prepare_shards \
+            --input data/hwad1_train.txt \
+            --input data/hwad1_code_train.txt \
+            --input data/hwad1_hybrid_train.txt \
+            --out-dir data/shards --vocab-size 8192
+      - name: Report hardware
         run: |
-          python -m scripts.train_pytorch_tier \
-            --config configs/tiers/03_10m.yaml \
-            --data-dir data/shards \
-            --ckpt-dir checkpoints/kaden-10m \
-            --resume checkpoints/kaden-10m/last.pt \
-            --batch-size 4 --seq-len 1024 \
-            --max-steps 100000 --max-seconds 17900 \
-            --warmup 1000 --lr 0.0003 --save-every 250 \
-            --log-every 25 --eval-every 250 --eval-batches 8 --bf16
+          python - <<'PY'
+          import os, torch
+          print("torch:", torch.__version__, "cuda available:", torch.cuda.is_available())
+          if torch.cuda.is_available():
+              p = torch.cuda.get_device_properties(0)
+              print(f"GPU: {p.name}; VRAM: {p.total_memory / 2**30:.1f} GiB")
+          else:
+              print("Using CPU; threads:", torch.get_num_threads(), "cpu_count:", os.cpu_count())
+          PY
+      - name: Train 10M tier (61,036 steps; resumable; max five hours)
+        shell: bash
+        run: |
+          flags=(--config configs/tiers/03_10m.yaml
+                 --data-dir data/shards
+                 --ckpt-dir checkpoints/kaden-10m
+                 --resume checkpoints/kaden-10m/last.pt
+                 --batch-size 4 --seq-len 1024
+                 --max-steps 61036 --max-seconds 17900
+                 --warmup 1000 --lr 0.0003 --save-every 25
+                 --log-every 10 --eval-every 250 --eval-batches 8)
+          if python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
+            flags+=(--bf16 --grad-ckpt)
+          else
+            flags+=(--cpu)
+          fi
+          echo "[workflow] python -m scripts.train_pytorch_tier ${flags[*]}"
+          python -u -m scripts.train_pytorch_tier "${flags[@]}"
       - name: Upload model, metrics, and shard manifest
         if: always()
         uses: actions/upload-artifact@v4
@@ -182,79 +125,6 @@ jobs:
           path: |
             kaden-mini/checkpoints/kaden-10m/last.pt
             kaden-mini/checkpoints/kaden-10m/train_metrics.jsonl
-            kaden-mini/data/shards/manifest.json
-            kaden-mini/data/shards/tokenizer.json
-          if-no-files-found: warn
-
-  # Opt-in 100M-parameter from-scratch training. Deliberately gated: GitHub-hosted
-  # ubuntu-latest runners are CPU-only and the job requires a CUDA GPU (>=16 GiB)
-  # plus a licensed corpus under data/large_corpus/*.txt with >= 2,001,884,160 tokens.
-  train-from-scratch-100m:
-    if: ${{ vars.KADEN_ENABLE_100M_TRAINING == 'true' && vars.KADEN_GPU_RUNNER != '' }}
-    needs: tests
-    runs-on: ${{ vars.KADEN_GPU_RUNNER }}
-    timeout-minutes: 355
-    defaults:
-      run:
-        working-directory: kaden-mini
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install training dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install torch numpy PyYAML tokenizers pytest
-      - name: Restore resumable 100M checkpoint
-        uses: actions/cache@v4
-        with:
-          path: kaden-mini/checkpoints/kaden-100m/last.pt
-          key: kaden-100m-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: kaden-100m-${{ github.ref_name }}-
-      - name: Verify GPU and full-scale training corpus
-        shell: bash
-        run: |
-          python - <<'PY'
-          import torch
-          assert torch.cuda.is_available(), "KADEN_GPU_RUNNER has no CUDA GPU"
-          props = torch.cuda.get_device_properties(0)
-          print(f"GPU: {props.name}; VRAM: {props.total_memory / 2**30:.1f} GiB")
-          assert props.total_memory >= 16 * 2**30, "100M training requires at least 16 GiB VRAM; more is recommended"
-          PY
-          test -d data/large_corpus || { echo "Add a licensed, cleaned corpus under data/large_corpus/*.txt (at least 2,001,884,160 tokenizer tokens)."; exit 1; }
-          mapfile -t inputs < <(find data/large_corpus -maxdepth 1 -type f -name '*.txt' | sort)
-          test "${#inputs[@]}" -gt 0 || { echo "No .txt corpus files found."; exit 1; }
-          args=()
-          for f in "${inputs[@]}"; do args+=(--input "$f"); done
-          python -m scripts.prepare_shards "${args[@]}" --out-dir data/shards --vocab-size 32000
-          python - <<'PY'
-          import json
-          m = json.load(open('data/shards/manifest.json'))
-          n = int(m['train_tokens'])
-          print(f"Training tokens: {n:,}; tokenizer vocabulary: {m['vocab_size']:,}")
-          assert n >= 2_001_884_160, "Corpus is smaller than the 100M recommended 2.0B-token target; refusing to report a full run."
-          assert int(m['vocab_size']) <= 32000
-          PY
-      - name: Train 100M model (61,093 optimizer steps; resumable; max five hours)
-        run: |
-          python -m scripts.train_pytorch_tier \
-            --config configs/tiers/04_100m.yaml \
-            --data-dir data/shards \
-            --ckpt-dir checkpoints/kaden-100m \
-            --resume checkpoints/kaden-100m/last.pt \
-            --batch-size 2 --grad-accum-steps 8 --seq-len 2048 \
-            --max-steps 61093 --max-seconds 17900 \
-            --warmup 3000 --lr 0.0003 --save-every 250 \
-            --log-every 25 --eval-every 250 --eval-batches 8 --bf16 --grad-ckpt
-      - name: Upload 100M checkpoint and metrics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kaden-100m-training-${{ github.run_id }}
-          path: |
-            kaden-mini/checkpoints/kaden-100m/last.pt
-            kaden-mini/checkpoints/kaden-100m/train_metrics.jsonl
             kaden-mini/data/shards/manifest.json
             kaden-mini/data/shards/tokenizer.json
           if-no-files-found: warn

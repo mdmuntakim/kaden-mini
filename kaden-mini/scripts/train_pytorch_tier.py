@@ -296,6 +296,12 @@ def run_training(args) -> None:
             core_model.train()
         return sum(vals) / max(1, len(vals))
 
+    if rank == 0:
+        print(json.dumps({"event": "train_start", "device": str(device), "start_step": start_step,
+                          "max_steps": args.max_steps, "batch_size": args.batch_size,
+                          "grad_accum_steps": args.grad_accum_steps, "seq_len": args.seq_len,
+                          "max_seconds": args.max_seconds, "threads": torch.get_num_threads(),
+                          "torch": torch.__version__}), flush=True)
     for step in range(start_step, args.max_steps + 1):
         if args.max_seconds > 0 and time.perf_counter() - t0 >= args.max_seconds:
             break
@@ -338,7 +344,7 @@ def run_training(args) -> None:
                 if val_loss is not None:
                     rec["val_loss"] = round(val_loss, 4)
                     rec["val_ppl"] = round(math.exp(min(20.0, val_loss)), 2)
-            print(json.dumps(rec))
+            print(json.dumps(rec), flush=True)
             with log_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec) + "\n")
 
@@ -352,7 +358,7 @@ def run_training(args) -> None:
     if rank == 0:
         print(json.dumps({"status": "training_stopped", "last_step": last_step,
                           "target_steps": args.max_steps,
-                          "elapsed_seconds": round(time.perf_counter() - t0, 2)}))
+                          "elapsed_seconds": round(time.perf_counter() - t0, 2)}), flush=True)
     if is_dist:
         torch.distributed.destroy_process_group()
 

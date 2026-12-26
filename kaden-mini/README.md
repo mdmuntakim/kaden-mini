@@ -71,6 +71,14 @@ print(result["status"], result["files"], result["tests"])
 Task Mode improves workflow reliability; it does not make a small base model intrinsically
 more knowledgeable. Generated code must be reviewed before execution or deployment.
 
-## 100M-parameter training
+## Active GitHub Actions build: 10M from-scratch tier
+
+The workflow builds `configs/tiers/03_10m.yaml` (9,998,880 parameters; 6 layers,
+hidden 320, 8,192 vocab; target 250M tokens = 61,036 optimizer steps at batch 4
+x 1,024 tokens). It runs on hosted `ubuntu-latest` CPU when no GPU runner is
+configured, uses CUDA automatically if `KADEN_RUNNER` points at a GPU runner, and
+resumes from cached checkpoints across 6-hourly scheduled runs.
+
+## 100M-parameter training (reference config only)
 
 See [`KADEN_100M_TRAINING.md`](KADEN_100M_TRAINING.md) for the 100,094,208-parameter tier, the recommended 61,093-step / ~2.0B-token pretraining plan, five-hour resumable GitHub Actions sessions, and the GPU/corpus requirements. Training is opt-in and does not run on ordinary CPU-only GitHub runners.
