@@ -78,6 +78,7 @@ jobs:
           KADEN_BASE: ${{ vars.KADEN_BASE || 'kaden-mini-1.3-10m-q4.tbin' }}
           TOTAL: "100000"
           MAX_SECONDS: "240"
+          BATCH: "2"
         shell: bash
         run: |
           start=$(date +%s)

@@ -58,17 +58,18 @@ def batch(n=16):
         l=len(f)-1;x[i,:l]=f[:-1];y[i,:l]=f[1:];mk[i,:l]=0.05;mk[i,max(pl-1,0):l]=1
     return x,y,mk
 TOTAL=int(os.environ.get('TOTAL',100000))
+BATCH=int(os.environ.get('BATCH',16))
 if os.path.exists('ck2.pkl'): step,m.params,M,S2=pickle.load(open('ck2.pkl','rb'))
 else:
     step=0
     M={k:np.zeros_like(v) for k,v in m.params.items()};S2={k:np.zeros_like(v) for k,v in m.params.items()}
 t0=time.time();tot=0;c=0
-print(f'[train2] starting at optimizer step {step}/{TOTAL} (budget {os.environ.get("MAX_SECONDS",240)}s)',flush=True)
+print(f'[train2] starting at optimizer step {step}/{TOTAL} (batch {BATCH}, budget {os.environ.get("MAX_SECONDS",240)}s)',flush=True)
 last_progress=t0
 while step<TOTAL and time.time()-t0<float(os.environ.get('MAX_SECONDS',240)):
     step+=1
     lr=7e-4*min(1,step/200)*(0.1+0.9*0.5*(1+math.cos(math.pi*step/TOTAL)))
-    x,y,mk=batch()
+    x,y,mk=batch(BATCH)
     l,_,g=m.forward_backward(x,y,loss_mask=mk);tot+=l;c+=1
     n=math.sqrt(sum(float((v*v).sum()) for v in g.values()));cl=min(1,1/(n+1e-9))
     for k,p in m.params.items():

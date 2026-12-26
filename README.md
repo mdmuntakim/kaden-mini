@@ -30,7 +30,11 @@ resumes **the existing `train2.py`** until 100,000 optimizer steps or a five-hou
 job budget, then records 20 challenging prompts and the model's actual generated
 answers in `reports/hard_questions_answers.txt`. The `ck2.pkl` checkpoint is
 cached between runs so later runs continue from the last step. The checkpoint and
-report are uploaded as a workflow artifact.
+report are uploaded as a workflow artifact. The workflow sets `BATCH=2` for the
+CI trainer so 100,000 optimizer steps fit inside the five-hour budget (the
+script's default remains `BATCH=16` for local runs; override with the `BATCH`
+environment variable). Progress is streamed live to the job log every 10 seconds
+as `[train2] step N/100000 (x%) | loss ... | steps/s`.
 
 Important limitations:
 
