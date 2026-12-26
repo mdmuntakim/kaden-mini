@@ -41,7 +41,7 @@ jobs:
   train:
     needs: tests
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 330
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -104,7 +104,12 @@ jobs:
             echo "[workflow] resuming optimizer step ${step}/${TOTAL} at $(date -u +%H:%M:%S) UTC (elapsed ${elapsed}s)"
             python train2.py
           done
-          python -m scripts.write_hard_qa
+          step=$(python -c "import os,pickle; p='ck2.pkl'; print(pickle.load(open(p,'rb'))[0] if os.path.exists(p) else 0)")
+          if [ "$step" -ge "$TOTAL" ]; then
+            python -m scripts.write_hard_qa
+          else
+            echo "Skipping hard-QA generation at step ${step}/${TOTAL}; ck2.pkl will be cached and resumed next run."
+          fi
       - name: Upload checkpoint and evaluation answers
         if: always() && steps.base.outputs.available == 'true'
         uses: actions/upload-artifact@v4

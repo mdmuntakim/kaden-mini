@@ -48,7 +48,7 @@ def main() -> None:
         lines.extend([f"Q: {question}", f"A: {answer}", ""])
     out = Path("reports/hard_questions_answers.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\\n".join(lines), encoding="utf-8")
+    out.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {out} with {len(QUESTIONS)} questions.")
 
 
