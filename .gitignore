@@ -1,9 +1,8 @@
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
-ck2.pkl
-kaden.gguf
-kaden-mini-new.tbin
-reports/hard_questions_answers.txt
-checkpoints/
-data/shards*/
+kaden-mini/ck2.pkl
+kaden-mini/checkpoints/
+kaden-mini/data/shards/
+kaden-mini/data/large_corpus/
+kaden-mini/reports/hard_questions_answers.txt

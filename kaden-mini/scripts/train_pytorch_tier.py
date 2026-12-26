@@ -303,27 +303,33 @@ def run_training(args) -> None:
         for pg in opt.param_groups:
             pg["lr"] = lr
         opt.zero_grad(set_to_none=True)
-        xb_np, yb_np = dataset.sample_batch(args.batch_size, seq_len, np_rng)
-        xb = torch.from_numpy(xb_np).to(device)
-        yb = torch.from_numpy(yb_np).to(device)
         use_bf16 = args.bf16 and device.type == "cuda"
-        with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
-            logits = model(xb)
-            ce = F.cross_entropy(logits.view(-1, logits.size(-1)), yb.view(-1))
-            z_loss = args.z_loss_w * torch.logsumexp(logits.float(), dim=-1).pow(2).mean()
-            loss = ce + z_loss
-        loss.backward()
+        ce_total = 0.0
+        for micro_step in range(args.grad_accum_steps):
+            xb_np, yb_np = dataset.sample_batch(args.batch_size, seq_len, np_rng)
+            xb = torch.from_numpy(xb_np).to(device)
+            yb = torch.from_numpy(yb_np).to(device)
+            sync_context = (model.no_sync() if is_dist and micro_step < args.grad_accum_steps - 1
+                            else __import__("contextlib").nullcontext())
+            with sync_context:
+                with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+                    logits = model(xb)
+                    ce = F.cross_entropy(logits.reshape(-1, logits.size(-1)), yb.reshape(-1))
+                    z_loss = args.z_loss_w * torch.logsumexp(logits.float(), dim=-1).pow(2).mean()
+                    loss = (ce + z_loss) / args.grad_accum_steps
+                loss.backward()
+            ce_total += float(ce.detach().item()) / args.grad_accum_steps
         torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
         opt.step()
 
         last_step = step
         if rank == 0 and (step % args.log_every == 0 or step == args.max_steps):
             dt = max(1e-6, time.perf_counter() - t0)
-            tok_s = (step - start_step + 1) * args.batch_size * seq_len / dt
+            tok_s = (step - start_step + 1) * args.batch_size * args.grad_accum_steps * seq_len * world_size / dt
             rec = {
                 "step": step,
-                "loss": round(float(ce.item()), 4),
-                "ppl": round(float(math.exp(min(20.0, ce.item()))), 2),
+                "loss": round(ce_total, 4),
+                "ppl": round(float(math.exp(min(20.0, ce_total))), 2),
                 "lr": round(lr, 8),
                 "tok_per_s": round(tok_s, 1),
             }
@@ -332,7 +338,7 @@ def run_training(args) -> None:
                 if val_loss is not None:
                     rec["val_loss"] = round(val_loss, 4)
                     rec["val_ppl"] = round(math.exp(min(20.0, val_loss)), 2)
-            print(json.dumps(rec), flush=True)
+            print(json.dumps(rec))
             with log_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec) + "\n")
 
@@ -346,7 +352,7 @@ def run_training(args) -> None:
     if rank == 0:
         print(json.dumps({"status": "training_stopped", "last_step": last_step,
                           "target_steps": args.max_steps,
-                          "elapsed_seconds": round(time.perf_counter() - t0, 2)}), flush=True)
+                          "elapsed_seconds": round(time.perf_counter() - t0, 2)}))
     if is_dist:
         torch.distributed.destroy_process_group()
 
@@ -357,7 +363,8 @@ def main():
     ap.add_argument("--data-dir", default="data/shards")
     ap.add_argument("--ckpt-dir", default="checkpoints/hwad")
     ap.add_argument("--resume", default=None)
-    ap.add_argument("--batch-size", type=int, default=4)
+    ap.add_argument("--batch-size", type=int, default=4, help="Micro-batch sequences per optimizer process")
+    ap.add_argument("--grad-accum-steps", type=int, default=1, help="Micro-batches per optimizer step")
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--max-steps", type=int, default=100)
     ap.add_argument("--warmup", type=int, default=10)
@@ -376,6 +383,8 @@ def main():
     ap.add_argument("--cpu", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.batch_size < 1 or args.grad_accum_steps < 1:
+        ap.error("--batch-size and --grad-accum-steps must both be >= 1")
 
     plan = build_training_plan(args.config)
     print(f"=== hwad PyTorch Tier Plan: {plan['tier']} ===")

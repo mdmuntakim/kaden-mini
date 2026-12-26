@@ -29,6 +29,8 @@ def build_shards(
     ids = np.array(bpe.encode(joined), dtype=np.uint32)
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    tokenizer_path = out_dir / "tokenizer.json"
+    bpe.save(tokenizer_path)
     split_idx = max(1, int(len(ids) * (1.0 - val_ratio)))
     train_ids, val_ids = ids[:split_idx], ids[split_idx:]
     train_path = out_dir / "train_000.bin"
@@ -38,6 +40,7 @@ def build_shards(
 
     manifest = {
         "vocab_size": bpe.vocab_size,
+        "tokenizer": str(tokenizer_path),
         "train_tokens": int(len(train_ids)),
         "val_tokens": int(len(val_ids)),
         "train_shard": str(train_path),

@@ -7,5 +7,5 @@ num_kv_heads: 4
 intermediate_size: 2048
 max_seq_len: 2048
 tie_word_embeddings: true
-target_tokens: 3000000000
-status: config_ready_requires_pytorch_gpu
+target_tokens: 2001884160
+status: config_ready_requires_pytorch_gpu_and_large_curated_corpus

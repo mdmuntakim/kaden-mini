@@ -5,13 +5,13 @@ on:
     branches: ["**"]
   workflow_dispatch:
   schedule:
-    # Resume the cached 100K-step NumPy training run every 6 hours.
+    # Resume cached training sessions every 6 hours until the step targets are reached.
     - cron: "0 */6 * * *"
 
 permissions:
   contents: read
 
-# Keep scheduled/push training runs sequential so they resume each other's cache.
+# Serialize runs so scheduled and push sessions resume each other's checkpoint cache.
 concurrency:
   group: kaden-mini-${{ github.ref }}
   cancel-in-progress: false
@@ -22,26 +22,40 @@ jobs:
   tests:
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: kaden-mini
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: kaden-mini/requirements.txt
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
       - name: Run focused model and task-mode tests
-        run: python -m pytest -q tests/test_tiny_model.py tests/test_rope.py tests/test_parameter_count.py tests/test_task_mode.py tests/test_training_plan.py
+        run: >-
+          python -m pytest -q
+          tests/test_tiny_model.py
+          tests/test_rope.py
+          tests/test_parameter_count.py
+          tests/test_task_mode.py
+          tests/test_training_plan.py
+          tests/test_100m_training_plan.py
       - name: Compile Python sources
         run: python -m compileall -q agent model scripts tests
 
+  # Legacy 10M NumPy resume trainer (base .tbin + tbin runtime bundled under kaden-mini/).
   train:
     needs: tests
     runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: kaden-mini
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,7 +71,7 @@ jobs:
       - name: Restore resumable NumPy training checkpoint
         uses: actions/cache@v4
         with:
-          path: ck2.pkl
+          path: kaden-mini/ck2.pkl
           key: kaden-mini-ck2-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: kaden-mini-ck2-${{ github.ref_name }}-
       - name: Check training base checkpoint and tbin runtime
@@ -68,7 +82,7 @@ jobs:
         run: |
           missing=0
           if [ ! -f "${KADEN_BASE:-kaden-mini-1.3-10m-q4.tbin}" ]; then
-            echo "::notice::Training skipped: train2.py requires the base .tbin checkpoint. Add kaden-mini-1.3-10m-q4.tbin to the repository or set KADEN_BASE."
+            echo "::notice::Training skipped: train2.py requires the base .tbin checkpoint. Add kaden-mini-1.3-10m-q4.tbin or set KADEN_BASE."
             missing=1
           fi
           if ! python -c "import tbin" >/dev/null 2>&1; then
@@ -116,17 +130,20 @@ jobs:
         with:
           name: kaden-mini-training-output
           path: |
-            ck2.pkl
-            reports/hard_questions_answers.txt
+            kaden-mini/ck2.pkl
+            kaden-mini/reports/hard_questions_answers.txt
           if-no-files-found: warn
 
   # Opt-in from-scratch 10M tier. Configure KADEN_ENABLE_FROM_SCRATCH=true and
-  # KADEN_GPU_RUNNER to a GPU runner label you actually have access to.
+  # KADEN_GPU_RUNNER to a CUDA runner label you actually have access to.
   train-from-scratch-10m:
     if: ${{ vars.KADEN_ENABLE_FROM_SCRATCH == 'true' && vars.KADEN_GPU_RUNNER != '' }}
     needs: tests
     runs-on: ${{ vars.KADEN_GPU_RUNNER }}
-    timeout-minutes: 300
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: kaden-mini
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -139,8 +156,8 @@ jobs:
       - name: Restore resumable 10M training checkpoint
         uses: actions/cache@v4
         with:
-          path: checkpoints/kaden-10m/last.pt
-          key: kaden-10m-${{ github.ref_name }}-${{ github.sha }}
+          path: kaden-mini/checkpoints/kaden-10m/last.pt
+          key: kaden-10m-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: kaden-10m-${{ github.ref_name }}-
       - name: Verify GPU and build clean token shards
         run: |
@@ -163,60 +180,81 @@ jobs:
         with:
           name: kaden-10m-training-${{ github.run_id }}
           path: |
-            checkpoints/kaden-10m/last.pt
-            checkpoints/kaden-10m/train_metrics.jsonl
-            data/shards/manifest.json
+            kaden-mini/checkpoints/kaden-10m/last.pt
+            kaden-mini/checkpoints/kaden-10m/train_metrics.jsonl
+            kaden-mini/data/shards/manifest.json
+            kaden-mini/data/shards/tokenizer.json
           if-no-files-found: warn
 
-  # Opt-in 1B tier (hwad-1b, 1,254,194,688 params) for 100,000 optimizer steps.
-  # Requires an 80GB-VRAM GPU runner (single H100/A100 80GB or multi-GPU) and the
-  # repository variables KADEN_ENABLE_1B=true and KADEN_GPU_RUNNER=<runner label>.
-  # A hosted ubuntu-latest CPU runner has no CUDA device and cannot hold the
-  # ~20 GB of model + gradients + AdamW state, so this job never runs there.
-  train-1b-100k:
-    if: ${{ vars.KADEN_ENABLE_1B == 'true' && vars.KADEN_GPU_RUNNER != '' }}
+  # Opt-in 100M-parameter from-scratch training. Deliberately gated: GitHub-hosted
+  # ubuntu-latest runners are CPU-only and the job requires a CUDA GPU (>=16 GiB)
+  # plus a licensed corpus under data/large_corpus/*.txt with >= 2,001,884,160 tokens.
+  train-from-scratch-100m:
+    if: ${{ vars.KADEN_ENABLE_100M_TRAINING == 'true' && vars.KADEN_GPU_RUNNER != '' }}
     needs: tests
     runs-on: ${{ vars.KADEN_GPU_RUNNER }}
-    timeout-minutes: 300
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: kaden-mini
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install PyTorch and project dependencies
+      - name: Install training dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch numpy PyYAML tokenizers pytest
-      - name: Verify 1B architecture and parameter plan
-        run: python -m scripts.train_pytorch_tier --config configs/tiers/05_1b.yaml --dry-run
-      - name: Restore resumable 1B training checkpoint
+      - name: Restore resumable 100M checkpoint
         uses: actions/cache@v4
         with:
-          path: checkpoints/kaden-1b/last.pt
-          key: kaden-1b-${{ github.ref_name }}-${{ github.sha }}
-          restore-keys: kaden-1b-${{ github.ref_name }}-
-      - name: Verify GPU and build clean token shards
+          path: kaden-mini/checkpoints/kaden-100m/last.pt
+          key: kaden-100m-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: kaden-100m-${{ github.ref_name }}-
+      - name: Verify GPU and full-scale training corpus
+        shell: bash
         run: |
-          python -c "import torch; print('CUDA:', torch.cuda.is_available()); assert torch.cuda.is_available(), 'Configured 1B runner has no CUDA device'"
-          python -m scripts.prepare_shards --input data/hwad1_train.txt --input data/hwad1_code_train.txt --input data/hwad1_hybrid_train.txt --out-dir data/shards_1b --vocab-size 8192
-      - name: Train 1B tier for 100,000 steps with a five-hour wall-clock budget
+          python - <<'PY'
+          import torch
+          assert torch.cuda.is_available(), "KADEN_GPU_RUNNER has no CUDA GPU"
+          props = torch.cuda.get_device_properties(0)
+          print(f"GPU: {props.name}; VRAM: {props.total_memory / 2**30:.1f} GiB")
+          assert props.total_memory >= 16 * 2**30, "100M training requires at least 16 GiB VRAM; more is recommended"
+          PY
+          test -d data/large_corpus || { echo "Add a licensed, cleaned corpus under data/large_corpus/*.txt (at least 2,001,884,160 tokenizer tokens)."; exit 1; }
+          mapfile -t inputs < <(find data/large_corpus -maxdepth 1 -type f -name '*.txt' | sort)
+          test "${#inputs[@]}" -gt 0 || { echo "No .txt corpus files found."; exit 1; }
+          args=()
+          for f in "${inputs[@]}"; do args+=(--input "$f"); done
+          python -m scripts.prepare_shards "${args[@]}" --out-dir data/shards --vocab-size 32000
+          python - <<'PY'
+          import json
+          m = json.load(open('data/shards/manifest.json'))
+          n = int(m['train_tokens'])
+          print(f"Training tokens: {n:,}; tokenizer vocabulary: {m['vocab_size']:,}")
+          assert n >= 2_001_884_160, "Corpus is smaller than the 100M recommended 2.0B-token target; refusing to report a full run."
+          assert int(m['vocab_size']) <= 32000
+          PY
+      - name: Train 100M model (61,093 optimizer steps; resumable; max five hours)
         run: |
           python -m scripts.train_pytorch_tier \
-            --config configs/tiers/05_1b.yaml \
-            --data-dir data/shards_1b \
-            --ckpt-dir checkpoints/kaden-1b \
-            --resume checkpoints/kaden-1b/last.pt \
-            --batch-size 4 --seq-len 1024 \
-            --max-steps 100000 --max-seconds 17900 \
-            --warmup 1000 --lr 0.0003 --save-every 250 \
+            --config configs/tiers/04_100m.yaml \
+            --data-dir data/shards \
+            --ckpt-dir checkpoints/kaden-100m \
+            --resume checkpoints/kaden-100m/last.pt \
+            --batch-size 2 --grad-accum-steps 8 --seq-len 2048 \
+            --max-steps 61093 --max-seconds 17900 \
+            --warmup 3000 --lr 0.0003 --save-every 250 \
             --log-every 25 --eval-every 250 --eval-batches 8 --bf16 --grad-ckpt
-      - name: Upload 1B model, metrics, and shard manifest
+      - name: Upload 100M checkpoint and metrics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kaden-1b-training-${{ github.run_id }}
+          name: kaden-100m-training-${{ github.run_id }}
           path: |
-            checkpoints/kaden-1b/last.pt
-            checkpoints/kaden-1b/train_metrics.jsonl
-            data/shards_1b/manifest.json
+            kaden-mini/checkpoints/kaden-100m/last.pt
+            kaden-mini/checkpoints/kaden-100m/train_metrics.jsonl
+            kaden-mini/data/shards/manifest.json
+            kaden-mini/data/shards/tokenizer.json
           if-no-files-found: warn
