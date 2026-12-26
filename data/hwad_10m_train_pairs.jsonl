@@ -1,0 +1,520 @@
+{"prompt": "Hello!", "answer": "Hello! I am hwad, a small English AI model. How can I help you?", "domain": "english"}
+{"prompt": "Who are you?", "answer": "I am hwad, a unified AI model that runs locally in pure NumPy.", "domain": "english"}
+{"prompt": "What is your name?", "answer": "My name is hwad.", "domain": "english"}
+{"prompt": "What can you do?", "answer": "I can answer short English questions, explain core AI concepts, and run on CPU using pure NumPy.", "domain": "english"}
+{"prompt": "Can you search the internet?", "answer": "Yes, my repo includes agent/web_search.py and the --web flag for grounded internet search.", "domain": "english"}
+{"prompt": "What is a Transformer?", "answer": "A Transformer is a neural network that uses self-attention to process sequences.", "domain": "english"}
+{"prompt": "What is a KV-cache?", "answer": "A KV-cache stores past attention keys and values to make token generation faster.", "domain": "english"}
+{"prompt": "What is GGUF?", "answer": "GGUF is a compact binary file format for storing model weights and tokenizer metadata.", "domain": "english"}
+{"prompt": "What is Python?", "answer": "Python is a high-level programming language known for clear syntax and readability.", "domain": "english"}
+{"prompt": "Goodbye!", "answer": "Goodbye! Thanks for chatting with hwad.", "domain": "english"}
+{"prompt": "What is SQL?", "answer": "SQL is a language used to query and manage data inside relational databases.", "domain": "english"}
+{"prompt": "How can I write clearly?", "answer": "Use short sentences with one clear idea and check your ending punctuation.", "domain": "english"}
+{"prompt": "Write a Python function mul_k5(x) returning x * 5.", "answer": "def mul_k5(x): return x * 5", "domain": "code"}
+{"prompt": "What is Nortan?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What does a microscope do?", "answer": "A microscope makes tiny objects look much larger so we can study them.", "domain": "english_grammar"}
+{"prompt": "Can you explain photosynthesis?", "answer": "Photosynthesis is how green plants turn sunlight, water, and carbon dioxide into food.", "domain": "english"}
+{"prompt": "Good evening there.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "What is Halvix?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "How do email and text messages differ?", "answer": "Both send written messages quickly. Email works best for longer formal notes, while text messages are better for short everyday updates.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named whisper(s) returning lowercase text.", "answer": "def whisper(s): return s.lower()", "domain": "code"}
+{"prompt": "Tell me a short tip.", "answer": "Always keep a held-out validation set to measure real generalization.", "domain": "english"}
+{"prompt": "What does gravity mean?", "answer": "Gravity is the force that pulls objects with mass toward one another.", "domain": "english"}
+{"prompt": "When should you use a comma?", "answer": "Use a comma to separate items in a list, pause after an introductory phrase, or connect two clauses with a joining word like and or but.", "domain": "english_grammar"}
+{"prompt": "What does reading mean?", "answer": "Reading helps people learn new ideas, words, and clear writing habits.", "domain": "english"}
+{"prompt": "How can I make hot tea?", "answer": "Boil clean water first, pour it over a tea bag, wait three minutes, and enjoy.", "domain": "english"}
+{"prompt": "How do you respond to a thank you?", "answer": "Say, You are welcome, or, Happy to help. Adding a warm phrase like Have a great day keeps the tone polite.", "domain": "english_grammar"}
+{"prompt": "Why study mathematics?", "answer": "Studying mathematics helps people understand numbers and patterns and logic, proofs, and structures.", "domain": "english"}
+{"prompt": "Can you explain a forest?", "answer": "A forest is a large area of land covered mainly with trees and wildlife.", "domain": "english"}
+{"prompt": "Why is clean drinking water essential?", "answer": "Clean water protects health and keeps every organ working smoothly. People need fresh water each day for hydration, cooking, and hygiene.", "domain": "english_grammar"}
+{"prompt": "Explain Bramil briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is teamwork?", "answer": "Teamwork means working together politely to reach a shared goal.", "domain": "english_grammar"}
+{"prompt": "I appreciate your help.", "answer": "You are very welcome! I am glad to help.", "domain": "english_grammar"}
+{"prompt": "Repair: def drop(x): return x + 1", "answer": "def drop(x): return x - 1", "domain": "code"}
+{"prompt": "Why study agriculture?", "answer": "Studying agriculture helps people understand growing food and soil, water, and seasons.", "domain": "english"}
+{"prompt": "Give a short description of a garden.", "answer": "A garden holds green plants, soft soil, and bright flowers. Rain and sun help it grow.", "domain": "english"}
+{"prompt": "What does a library mean?", "answer": "A library is a quiet place where people borrow and read books.", "domain": "english"}
+{"prompt": "Write a Python function add_k6(x) returning x + 6.", "answer": "def add_k6(x): return x + 6", "domain": "code"}
+{"prompt": "Give me a study tip.", "answer": "Break big topics into short sessions and test yourself regularly.", "domain": "english"}
+{"prompt": "wibble wobble", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Write a Python function count_items(items) returning the length.", "answer": "def count_items(items):\n    return len(items)", "domain": "english_grammar"}
+{"prompt": "What is a dictionary?", "answer": "A dictionary lists words in alphabetical order along with their meanings.", "domain": "english"}
+{"prompt": "Create a Python function named twice(v) returning two times v.", "answer": "def twice(v): return 2 * v", "domain": "code"}
+{"prompt": "What is Wolvex?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Awesome, thanks.", "answer": "You are very welcome! I am happy to help.", "domain": "english"}
+{"prompt": "Can you explain gravity?", "answer": "Gravity is the force that pulls objects with mass toward one another.", "domain": "english"}
+{"prompt": "Can you describe Corvex?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Write a Python function add_k14(x) returning x + 14.", "answer": "def add_k14(x): return x + 14", "domain": "code"}
+{"prompt": "Pleased to chat with you.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "What is an algorithm?", "answer": "An algorithm is a step-by-step set of rules for solving a problem.", "domain": "english"}
+{"prompt": "Create a Python function named shout(s) returning uppercase text.", "answer": "def shout(s): return s.upper()", "domain": "code"}
+{"prompt": "Wishing you a great day.", "answer": "Bye for now! Stay safe and have a great time.", "domain": "english"}
+{"prompt": "What is HTTP?", "answer": "HTTP is the protocol web browsers use to request and receive web pages.", "domain": "english"}
+{"prompt": "Take good care.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "What is nutrition?", "answer": "Nutrition is how the body uses food for energy, growth, and health.", "domain": "english"}
+{"prompt": "How do airplanes stay in the air?", "answer": "Curved wings shape airflow so pressure is lower above the wing than below it. This upward force is called lift and balances the plane's weight.", "domain": "english_grammar"}
+{"prompt": "What does the internet mean?", "answer": "The internet is a global network that connects millions of computers.", "domain": "english"}
+{"prompt": "Write a Python function mul_k6(x) returning x * 6.", "answer": "def mul_k6(x): return x * 6", "domain": "code"}
+{"prompt": "Can you describe Trelva?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Thank you!", "answer": "You are very welcome! I am happy to help.", "domain": "english"}
+{"prompt": "Who created Zemrik?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Write a Python function add_k20(x) returning x + 20.", "answer": "def add_k20(x): return x + 20", "domain": "code"}
+{"prompt": "Can you explain a dictionary?", "answer": "A dictionary maps unique keys to values for fast lookup.", "domain": "english"}
+{"prompt": "Explain Nortan briefly.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Can you explain encryption?", "answer": "Encryption scrambles data so only authorized readers can unlock it.", "domain": "english"}
+{"prompt": "What is a bug?", "answer": "A bug is a mistake in code that causes unexpected or wrong behavior.", "domain": "english"}
+{"prompt": "Can you explain reading?", "answer": "Reading helps people learn new ideas, words, and clear writing habits.", "domain": "english"}
+{"prompt": "Can you describe Calyx?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Nice to talk again.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "Explain Halvix briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Write a Python function add_k21(x) returning x + 21.", "answer": "def add_k21(x): return x + 21", "domain": "code"}
+{"prompt": "Why is sleep important?", "answer": "Sleep lets your brain and body rest, repair, and store memories.", "domain": "english_grammar"}
+{"prompt": "What is a function?", "answer": "A function is a reusable block of code that performs a specific task.", "domain": "english"}
+{"prompt": "Can you describe Seltor?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Create a Python function named echo2(s) repeating s twice.", "answer": "def echo2(s): return s * 2", "domain": "code"}
+{"prompt": "What is a programming bug?", "answer": "A bug is a mistake in code that causes wrong output or an unexpected error. Fixing bugs is called debugging.", "domain": "english_grammar"}
+{"prompt": "Thanks, goodbye!", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "What is Git?", "answer": "Git is a version control system that tracks changes in source code over time.", "domain": "english"}
+{"prompt": "Write a Python function mul_k19(x) returning x * 19.", "answer": "def mul_k19(x): return x * 19", "domain": "code"}
+{"prompt": "What was the Renaissance?", "answer": "The Renaissance was a cultural revival in Europe known for art, science, and learning.", "domain": "english"}
+{"prompt": "Write a Python function add_k2(x) returning x + 2.", "answer": "def add_k2(x): return x + 2", "domain": "code"}
+{"prompt": "Why study chemistry?", "answer": "Studying chemistry helps people understand substances and reactions and atoms, bonds, and mixtures.", "domain": "english"}
+{"prompt": "Glad to chat.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "What is a server?", "answer": "A server is a computer that provides data or services to other devices over a network.", "domain": "english"}
+{"prompt": "Who created Corvex?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is binary?", "answer": "Binary is a base-two number system that uses only the digits zero and one.", "domain": "english"}
+{"prompt": "Explain Seltor briefly.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Which language do you speak?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "Write a Python function mul_k23(x) returning x * 23.", "answer": "def mul_k23(x): return x * 23", "domain": "code"}
+{"prompt": "Have a great afternoon.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "All the best!", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english"}
+{"prompt": "Write a Python function sum_list(nums) returning the total.", "answer": "def sum_list(nums):\n    total = 0\n    for n in nums:\n        total += n\n    return total", "domain": "english_grammar"}
+{"prompt": "Explain Dornix briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Create a Python function named check_pos(k) returning k > 0.", "answer": "def check_pos(k): return k > 0", "domain": "code"}
+{"prompt": "What is a pronoun?", "answer": "A pronoun takes the place of a noun, such as he, she, it, or they.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named ordered(xs) returning sorted list.", "answer": "def ordered(xs): return sorted(xs)", "domain": "code"}
+{"prompt": "What does a clock mean?", "answer": "A clock is a tool that measures and shows the time of day.", "domain": "english"}
+{"prompt": "Can you give me a quick study tip?", "answer": "Teach the concept out loud in simple words. If you get stuck, you have found the exact part to review next.", "domain": "english_grammar"}
+{"prompt": "Tell me about Bramil.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Repair: def rect(w, h): return w + h", "answer": "def rect(w, h): return w * h", "domain": "code"}
+{"prompt": "Write a Python function mul_k2(x) returning x * 2.", "answer": "def mul_k2(x): return x * 2", "domain": "code"}
+{"prompt": "Hello again!", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "What is Orixen?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is ten divided by two?", "answer": "Ten divided by two equals five.", "domain": "english"}
+{"prompt": "See you later friend.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "Why is GGUF better than NPZ?", "answer": "GGUF stores typed metadata headers and aligned tensors for local LLM runners.", "domain": "english"}
+{"prompt": "Create a Python function named box_area(a, b) multiplying sides.", "answer": "def box_area(a, b): return a * b", "domain": "code"}
+{"prompt": "Create a Python function named mean_safe(xs) returning 0 if empty.", "answer": "def mean_safe(xs): return sum(xs) / len(xs) if xs else 0", "domain": "code"}
+{"prompt": "What is Tavron?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is a variable?", "answer": "A variable is a named container that stores a value in memory.", "domain": "english"}
+{"prompt": "Explain Galnex briefly.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "What is the atmosphere?", "answer": "The atmosphere is the layer of gases surrounding Earth that supports life.", "domain": "english"}
+{"prompt": "Can you describe Orixen?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Write a Python function mul_k17(x) returning x * 17.", "answer": "def mul_k17(x): return x * 17", "domain": "code"}
+{"prompt": "Can you describe Renvor?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Pleased to chat with you.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "Give a short description of a cat.", "answer": "A cat is a small furry animal with sharp eyes. It likes to rest in warm spots and play.", "domain": "english"}
+{"prompt": "Thank you so much.", "answer": "Happy to assist you anytime.", "domain": "english_grammar"}
+{"prompt": "Write a Python function get_value(d, key, default=None) from a dict.", "answer": "def get_value(d, key, default=None):\n    return d.get(key, default)", "domain": "english_grammar"}
+{"prompt": "Can you explain a desert?", "answer": "A desert is a dry region that receives very little rain each year.", "domain": "english"}
+{"prompt": "Nice to talk again.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "What is five times five?", "answer": "Five times five equals twenty-five.", "domain": "english"}
+{"prompt": "Hi there.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "Good evening friend!", "answer": "Good to hear from you! Ask me a short question anytime.", "domain": "english"}
+{"prompt": "You are helpful.", "answer": "Thank you! I try to give clear and concise answers.", "domain": "english"}
+{"prompt": "Good afternoon!", "answer": "Good afternoon! How can I assist you right now?", "domain": "english"}
+{"prompt": "What is a compiler?", "answer": "A compiler translates human-readable source code into machine code before running.", "domain": "english"}
+{"prompt": "Write a Python function mul_k3(x) returning x * 3.", "answer": "def mul_k3(x): return x * 3", "domain": "code"}
+{"prompt": "I am heading out.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "How do you stay organized when studying?", "answer": "Break big topics into small parts, take short notes in your own words, and review them gently every day.", "domain": "english_grammar"}
+{"prompt": "Can you describe Bramil?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Can you explain a variable?", "answer": "A variable is a named place in memory that stores a value in a program.", "domain": "english"}
+{"prompt": "Who created Galnex?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Sorry, I made a typo.", "answer": "No problem at all. Just ask again whenever you are ready.", "domain": "english"}
+{"prompt": "Create a Python function named plus(x, y) returning their sum.", "answer": "def plus(x, y): return x + y", "domain": "code"}
+{"prompt": "I have to go now.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english"}
+{"prompt": "Ready to talk?", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "Write a Python function mul_k11(x) returning x * 11.", "answer": "def mul_k11(x): return x * 11", "domain": "code"}
+{"prompt": "Write a Python function mul_k24(x) returning x * 24.", "answer": "def mul_k24(x): return x * 24", "domain": "code"}
+{"prompt": "What causes seasons?", "answer": "Seasons happen because Earth's axis is tilted as it orbits the Sun.", "domain": "english"}
+{"prompt": "Create a Python function named keep_pos(xs) filtering numbers > 0.", "answer": "def keep_pos(xs): return [x for x in xs if x > 0]", "domain": "code"}
+{"prompt": "What is DNA?", "answer": "DNA is the molecule that carries genetic instructions inside living organisms.", "domain": "english"}
+{"prompt": "Glad to talk today.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "Warm hello!", "answer": "Hello! I am doing well and happy to help you.", "domain": "english"}
+{"prompt": "Thanks, goodbye!", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Repair: def sum2(a, b): return a - b", "answer": "def sum2(a, b): return a + b", "domain": "code"}
+{"prompt": "What is RMSNorm?", "answer": "RMSNorm normalizes activations by their root mean square for stable, fast training.", "domain": "english"}
+{"prompt": "Who invented the printing press?", "answer": "Johannes Gutenberg built the movable-type printing press in Europe around 1440.", "domain": "english"}
+{"prompt": "Write a Python function add_k8(x) returning x + 8.", "answer": "def add_k8(x): return x + 8", "domain": "code"}
+{"prompt": "Write a Python function add_k11(x) returning x + 11.", "answer": "def add_k11(x): return x + 11", "domain": "code"}
+{"prompt": "How do dogs and cats differ?", "answer": "Both are popular household pets. Dogs are often social and enjoy walks outside, while cats are usually quieter and more independent.", "domain": "english_grammar"}
+{"prompt": "Can you explain future tense clearly?", "answer": "Future tense describes actions that have not happened yet. In English, you can use will or going to before the base verb.", "domain": "english_grammar"}
+{"prompt": "What is renewable energy?", "answer": "Renewable energy comes from natural sources like sunlight, wind, and moving water.", "domain": "english_grammar"}
+{"prompt": "Give a short description of a dog.", "answer": "A dog is a loyal animal that enjoys walking and playing. It stays close to its family.", "domain": "english"}
+{"prompt": "Why study music?", "answer": "Studying music helps people understand organized sound and rhythm, melody, and harmony.", "domain": "english"}
+{"prompt": "When do you use a question mark?", "answer": "Use a question mark at the end of a sentence that asks a question.", "domain": "english_grammar"}
+{"prompt": "Warm welcome.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "How is your day going?", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Thanks a lot!", "answer": "Anytime! It is a pleasure to assist you.", "domain": "english"}
+{"prompt": "How do books help students?", "answer": "Books share knowledge, new vocabulary, and clear ideas across generations.", "domain": "english_grammar"}
+{"prompt": "How do rivers and lakes differ?", "answer": "Both rivers and lakes hold fresh water. A river flows continuously toward the sea, while a lake stays mostly in one basin.", "domain": "english_grammar"}
+{"prompt": "What is self-attention?", "answer": "Self-attention lets each token weigh and combine information from earlier tokens.", "domain": "english"}
+{"prompt": "What is science about?", "answer": "Science focuses on an observation using careful measurement and testing.", "domain": "english"}
+{"prompt": "Many thanks to you.", "answer": "Happy to assist you anytime.", "domain": "english_grammar"}
+{"prompt": "What is an atom?", "answer": "An atom is the basic building block of matter, made of protons, neutrons, and electrons.", "domain": "english"}
+{"prompt": "Why should people drink water?", "answer": "Water keeps your body cool, hydrated, and working properly.", "domain": "english_grammar"}
+{"prompt": "How can you get smarter?", "answer": "To get smarter, scale up clean training data, token count, and model parameters.", "domain": "english"}
+{"prompt": "Which is bigger, a bus or a shoe?", "answer": "A bus is much bigger than a shoe.", "domain": "english"}
+{"prompt": "Write a Python function mul_k12(x) returning x * 12.", "answer": "def mul_k12(x): return x * 12", "domain": "code"}
+{"prompt": "What is linguistics about?", "answer": "Linguistics focuses on human language using grammar, sound, and meaning.", "domain": "english"}
+{"prompt": "What is geography about?", "answer": "Geography focuses on Earth and its regions using rivers, mountains, and cities.", "domain": "english"}
+{"prompt": "Create a Python function named head(xs) returning first item or None.", "answer": "def head(xs): return xs[0] if xs else None", "domain": "code"}
+{"prompt": "Create a Python function named text_size(s) returning len(s).", "answer": "def text_size(s): return len(s)", "domain": "code"}
+{"prompt": "What is the difference between affect and effect?", "answer": "Affect is usually a verb that means to influence something. Effect is usually a noun that names the result or outcome.", "domain": "english_grammar"}
+{"prompt": "What is a parameter?", "answer": "A parameter is a learned number inside a neural network that shapes its outputs.", "domain": "english"}
+{"prompt": "Who created Bramil?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "How can I study well?", "answer": "Break your topic into small parts, take short breaks, and practice in your own words.", "domain": "english"}
+{"prompt": "Write a Python function add_k18(x) returning x + 18.", "answer": "def add_k18(x): return x + 18", "domain": "code"}
+{"prompt": "How do plants make their own food?", "answer": "Plants use sunlight, water, and carbon dioxide inside their leaves to make sugar. This natural process is called photosynthesis and also releases oxygen.", "domain": "english_grammar"}
+{"prompt": "Explain Trelva briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What does a star mean?", "answer": "A star is a glowing ball of hot gas that produces light and heat.", "domain": "english"}
+{"prompt": "Thanks a lot.", "answer": "Happy to assist you anytime.", "domain": "english_grammar"}
+{"prompt": "How can you tell a good paragraph?", "answer": "A strong paragraph focuses on one clear topic sentence. The remaining sentences add short facts, reasons, or examples that support it.", "domain": "english_grammar"}
+{"prompt": "How do you learn new English words?", "answer": "Read them inside full sentences instead of alone. Then write one simple sentence of your own using each new word.", "domain": "english_grammar"}
+{"prompt": "What does water mean?", "answer": "Water is a clear liquid made of hydrogen and oxygen that all life needs.", "domain": "english"}
+{"prompt": "Who created Calyx?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Bye now.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "What is BPE?", "answer": "BPE is Byte Pair Encoding, which merges frequent character pairs into subword tokens.", "domain": "english"}
+{"prompt": "Farewell!", "answer": "Take care! I look forward to chatting again soon.", "domain": "english"}
+{"prompt": "Can you write short clear answers?", "answer": "Yes, English is my main language, and I aim for clean, readable replies.", "domain": "english"}
+{"prompt": "Can you understand me clearly?", "answer": "Yes, English is my main language, and I aim for clean, readable replies.", "domain": "english"}
+{"prompt": "Create a Python function named tail_one(xs) returning last item or None.", "answer": "def tail_one(xs): return xs[-1] if xs else None", "domain": "code"}
+{"prompt": "Hope your week is going well.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "Have a peaceful night.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Can you explain past tense clearly?", "answer": "Past tense describes actions that already finished. Many verbs add -ed, such as walked, while irregular verbs change form, such as went.", "domain": "english_grammar"}
+{"prompt": "What is Farnok?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Good night everyone.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "Can you explain an atom?", "answer": "An atom is the basic building block of ordinary matter.", "domain": "english"}
+{"prompt": "Hello there!", "answer": "Good to hear from you! Ask me a short question anytime.", "domain": "english"}
+{"prompt": "Write a Python function abs_val(x) returning the absolute value.", "answer": "def abs_val(x):\n    return -x if x < 0 else x", "domain": "english_grammar"}
+{"prompt": "Can you describe Tavron?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is an odd number?", "answer": "An odd number is an integer that leaves a remainder of one when divided by two.", "domain": "english"}
+{"prompt": "What is a hypothesis?", "answer": "A hypothesis is a testable idea proposed to explain an observation.", "domain": "english"}
+{"prompt": "What is climate?", "answer": "Climate is the long-term pattern of weather in a region over many years.", "domain": "english"}
+{"prompt": "Hope your week is going well.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Write a Python function add_k15(x) returning x + 15.", "answer": "def add_k15(x): return x + 15", "domain": "code"}
+{"prompt": "Why study science?", "answer": "Studying science helps people understand an observation and careful measurement and testing.", "domain": "english"}
+{"prompt": "Tell me about Corvex.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What does a thermometer measure?", "answer": "A thermometer measures how hot or cold something is.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k20(x) returning x * 20.", "answer": "def mul_k20(x): return x * 20", "domain": "code"}
+{"prompt": "Write a Python function last_item(items) returning the last element or None.", "answer": "def last_item(items):\n    return items[-1] if items else None", "domain": "english_grammar"}
+{"prompt": "Create a Python function named bound(v, a, b) keeping v inside [a, b].", "answer": "def bound(v, a, b): return max(a, min(b, v))", "domain": "code"}
+{"prompt": "Can you explain a bicycle?", "answer": "A bicycle is a two-wheeled vehicle powered by pedaling.", "domain": "english"}
+{"prompt": "How do breakfast and dinner differ?", "answer": "Both are daily meals that give energy. Breakfast starts the morning after sleep, while dinner is eaten in the evening to end the day.", "domain": "english_grammar"}
+{"prompt": "What does oxygen mean?", "answer": "Oxygen is a gas in the air that humans and animals need to breathe.", "domain": "english"}
+{"prompt": "What does a planet mean?", "answer": "A planet is a large round object that travels in an orbit around a star.", "domain": "english"}
+{"prompt": "Glad to talk today.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "What causes rain to fall?", "answer": "Warm air lifts water vapor into the sky where it cools into tiny drops. When the drops grow heavy enough, they fall back down as rain.", "domain": "english_grammar"}
+{"prompt": "Explain Orixen briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Why study geography?", "answer": "Studying geography helps people understand Earth and its regions and rivers, mountains, and cities.", "domain": "english"}
+{"prompt": "Create a Python function named total(xs) summing a list.", "answer": "def total(xs): return sum(xs)", "domain": "code"}
+{"prompt": "Very helpful, thanks.", "answer": "You are very welcome! I am glad to help.", "domain": "english_grammar"}
+{"prompt": "What is friction?", "answer": "Friction is a force that resists motion when two surfaces slide against each other.", "domain": "english"}
+{"prompt": "What is RAM?", "answer": "RAM is fast temporary memory a computer uses to run active programs.", "domain": "english"}
+{"prompt": "What is a GPU?", "answer": "A GPU is a parallel processor designed for graphics and fast AI math.", "domain": "english"}
+{"prompt": "Why is exercise helpful?", "answer": "Regular exercise strengthens your heart, muscles, and mood.", "domain": "english_grammar"}
+{"prompt": "What does a variable mean?", "answer": "A variable is a named place in memory that stores a value in a program.", "domain": "english"}
+{"prompt": "Explain Luminaq briefly.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is an average?", "answer": "An average is the sum of a list of numbers divided by how many numbers there are.", "domain": "english"}
+{"prompt": "What does a bicycle mean?", "answer": "A bicycle is a two-wheeled vehicle powered by pedaling.", "domain": "english"}
+{"prompt": "Greetings today.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k16(x) returning x * 16.", "answer": "def mul_k16(x): return x * 16", "domain": "code"}
+{"prompt": "What is pi?", "answer": "Pi is the ratio of a circle's circumference to its diameter, about 3.14159.", "domain": "english"}
+{"prompt": "Good night everyone.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "How do computers store text?", "answer": "Computers convert letters and symbols into numbers using standards like UTF-8. Those numbers are stored in memory as binary ones and zeros.", "domain": "english_grammar"}
+{"prompt": "Tell me about Halvix.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Nice to meet you.", "answer": "Hello! It is nice to talk with you today.", "domain": "english"}
+{"prompt": "Can you write simple English?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "Ready to chat now.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "All the best to you.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "Who created Spenix?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Can you explain music?", "answer": "Music is the art of arranging sounds in rhythm and melody.", "domain": "english"}
+{"prompt": "Good morning!", "answer": "Good morning! I hope you have a great day ahead.", "domain": "english"}
+{"prompt": "What is Linux?", "answer": "Linux is an open-source operating system kernel widely used on servers and laptops.", "domain": "english"}
+{"prompt": "Write a Python function add_k1(x) returning x + 1.", "answer": "def add_k1(x): return x + 1", "domain": "code"}
+{"prompt": "What is a habit?", "answer": "A habit is a regular action that becomes nearly automatic through repetition.", "domain": "english"}
+{"prompt": "Write a Python function reverse_text(s) that reverses a string.", "answer": "def reverse_text(s):\n    return s[::-1]", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k21(x) returning x * 21.", "answer": "def mul_k21(x): return x * 21", "domain": "code"}
+{"prompt": "What is open source?", "answer": "Open source software publishes its code so anyone can inspect, use, and improve it.", "domain": "english"}
+{"prompt": "What is a loop?", "answer": "A loop repeats a block of code while a condition remains true.", "domain": "english"}
+{"prompt": "How are you feeling today?", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named sum_upto(n) summing 0..n-1.", "answer": "def sum_upto(n): return sum(range(n))", "domain": "code"}
+{"prompt": "How are you feeling today?", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "Take care!", "answer": "Take care! I look forward to chatting again soon.", "domain": "english"}
+{"prompt": "What is Zemrik?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Hi there.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Bye!", "answer": "See you later! Thank you for talking with me.", "domain": "english"}
+{"prompt": "What language do you read?", "answer": "I read and write English text locally using pure NumPy.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named pal_check(s) returning True for palindromes.", "answer": "def pal_check(s): return s == s[::-1]", "domain": "code"}
+{"prompt": "Can you describe Zemrik?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Create a Python function named smaller(a, b) returning min.", "answer": "def smaller(a, b): return a if a <= b else b", "domain": "code"}
+{"prompt": "Lovely to greet you.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "How do laptops and phones differ?", "answer": "Both devices run apps and connect to the internet. Laptops have larger screens and keyboards for typing, whereas phones fit easily in a pocket.", "domain": "english_grammar"}
+{"prompt": "What makes English easy to read?", "answer": "Short sentences, simple words, and clear punctuation make English easy to read.", "domain": "english_grammar"}
+{"prompt": "How do you check your grammar?", "answer": "Read your sentence slowly from start to finish. Check the subject, the verb, the tense, and the ending punctuation mark.", "domain": "english_grammar"}
+{"prompt": "Good afternoon!", "answer": "Hello! It is nice to talk with you today.", "domain": "english"}
+{"prompt": "Are you able to talk in English?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "How do you write a polite message?", "answer": "Begin with a warm greeting, state your request clearly in plain words, and close with a short thank you.", "domain": "english_grammar"}
+{"prompt": "How do you say goodbye politely?", "answer": "Say, Goodbye, it was nice talking with you. Wish them a pleasant rest of their day or a safe trip home.", "domain": "english_grammar"}
+{"prompt": "Who created Yorban?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Can you answer in plain words?", "answer": "Yes, I reply in plain English with clear punctuation.", "domain": "english_grammar"}
+{"prompt": "Can chairs swim in clouds?", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Do you use simple grammar?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "Catch you tomorrow.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Can you read plain English?", "answer": "Yes, I speak and understand simple English and reply in clear sentences.", "domain": "english"}
+{"prompt": "Tell me about Vantor.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Good afternoon friend.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Many thanks.", "answer": "Anytime! It is a pleasure to assist you.", "domain": "english"}
+{"prompt": "What is Trelva?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Write a Python function merge_dicts(a, b) returning a combined dict.", "answer": "def merge_dicts(a, b):\n    out = dict(a)\n    out.update(b)\n    return out", "domain": "english_grammar"}
+{"prompt": "What is photosynthesis?", "answer": "Photosynthesis is how plants use sunlight, water, and carbon dioxide to make food.", "domain": "english"}
+{"prompt": "What are synonyms and antonyms?", "answer": "Synonyms are words with similar meanings, such as quick and fast. Antonyms are words with opposite meanings, such as hot and cold.", "domain": "english_grammar"}
+{"prompt": "How do summer and winter differ?", "answer": "Both are seasons of the year. Summer usually brings warm weather and long days, while winter brings cooler temperatures and shorter days.", "domain": "english_grammar"}
+{"prompt": "When should you use capital letters?", "answer": "Capitalize the first word of every sentence, the pronoun I, and the proper names of people, cities, countries, and days.", "domain": "english_grammar"}
+{"prompt": "What is Corvex?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "How do cars and bicycles differ?", "answer": "Both cars and bicycles help people travel. Cars are faster for long distances, whereas bicycles are quieter, cheaper, and use no fuel.", "domain": "english_grammar"}
+{"prompt": "What is CSS?", "answer": "CSS is the stylesheet language that controls layout, colors, and fonts on the web.", "domain": "english"}
+{"prompt": "Talk again soon.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Good morning everyone.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "What is renewable energy?", "answer": "Renewable energy comes from natural sources that replenish, like sunlight and wind.", "domain": "english"}
+{"prompt": "How do you clean a messy desk?", "answer": "Remove everything from the surface and wipe it with a soft cloth. Return only the tools you actually use every day.", "domain": "english_grammar"}
+{"prompt": "Can you explain oxygen?", "answer": "Oxygen is a gas in the air that humans and animals need to breathe.", "domain": "english"}
+{"prompt": "How does a seed grow into a plant?", "answer": "A seed needs water, warmth, and soil to sprout. First it sends roots downward, then a green stem reaches up toward sunlight.", "domain": "english_grammar"}
+{"prompt": "How do you explain a topic in two sentences?", "answer": "In the first sentence, give a simple definition. In the second sentence, share one clear example or practical use.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named biggest(xs) finding max element.", "answer": "def biggest(xs): return max(xs)", "domain": "code"}
+{"prompt": "Thank you for your help.", "answer": "Anytime! It is a pleasure to assist you.", "domain": "english"}
+{"prompt": "What is weather?", "answer": "Weather is the short-term condition of the atmosphere, such as rain, wind, or sun.", "domain": "english"}
+{"prompt": "Write a Python function add_k24(x) returning x + 24.", "answer": "def add_k24(x): return x + 24", "domain": "code"}
+{"prompt": "What is a compass used for?", "answer": "A compass points north to help travelers find their direction.", "domain": "english_grammar"}
+{"prompt": "What is Bexlor?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is physics about?", "answer": "Physics focuses on motion and force using energy, mass, and clear equations.", "domain": "english"}
+{"prompt": "Are your answers always right?", "answer": "No, I am a small 10M model, so I can make mistakes on hard facts.", "domain": "english_grammar"}
+{"prompt": "Take good care.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Can you describe Spenix?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Why study linguistics?", "answer": "Studying linguistics helps people understand human language and grammar, sound, and meaning.", "domain": "english"}
+{"prompt": "Write a Python function mul_k18(x) returning x * 18.", "answer": "def mul_k18(x): return x * 18", "domain": "code"}
+{"prompt": "What is literature about?", "answer": "Literature focuses on written stories using themes, characters, and style.", "domain": "english"}
+{"prompt": "Explain Renvor briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "How do you pack a backpack for school?", "answer": "Put heavy books flat against the back panel first. Keep smaller items like pens, keys, and a water bottle in the outer pockets.", "domain": "english_grammar"}
+{"prompt": "Why study economics?", "answer": "Studying economics helps people understand choices and resources and trade, prices, and markets.", "domain": "english"}
+{"prompt": "What is Yorban?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Hi there!", "answer": "Hi there! Ask me a question and I will do my best to answer.", "domain": "english"}
+{"prompt": "How do you summarize a short paragraph?", "answer": "Find the main idea and the most important supporting detail, then rewrite them in one or two short sentences.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k1(x) returning x * 1.", "answer": "def mul_k1(x): return x * 1", "domain": "code"}
+{"prompt": "splort!", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Why study astronomy?", "answer": "Studying astronomy helps people understand stars and planets and light, orbits, and vast distances.", "domain": "english"}
+{"prompt": "Tell me about Pexlor.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Warm welcome.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "What does a loop mean?", "answer": "A loop repeats a block of instructions until a condition changes.", "domain": "english"}
+{"prompt": "Tell me about Orixen.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Repair: def bump(x): return x - 1", "answer": "def bump(x): return x + 1", "domain": "code"}
+{"prompt": "Can you explain honesty?", "answer": "Honesty means telling the truth clearly, even when you do not know an answer.", "domain": "english"}
+{"prompt": "What is a triangle?", "answer": "A triangle is a flat shape with three straight sides and three angles.", "domain": "english"}
+{"prompt": "What is inflation?", "answer": "Inflation is the gradual rise in general prices over time, reducing buying power.", "domain": "english"}
+{"prompt": "What does patience mean?", "answer": "Patience is the ability to stay calm while waiting or learning something new.", "domain": "english"}
+{"prompt": "Hello, I have a question.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "What was the Industrial Revolution?", "answer": "The Industrial Revolution shifted manufacturing from hand tools to steam and machines.", "domain": "english"}
+{"prompt": "How many sides does a hexagon have?", "answer": "A hexagon has six sides.", "domain": "english"}
+{"prompt": "Bye now.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Explain Farnok briefly.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Explain Vantor briefly.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Have a great afternoon.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "Give me a Python function to sum two numbers.", "answer": "def add_nums(a, b): return a + b", "domain": "english"}
+{"prompt": "How do you make a simple sandwich?", "answer": "Place two slices of bread on a clean plate and add your favorite filling inside. Close the slices firmly and cut the sandwich in half.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k15(x) returning x * 15.", "answer": "def mul_k15(x): return x * 15", "domain": "code"}
+{"prompt": "Why is sleep important?", "answer": "Sleep helps the brain consolidate memories and allows the body to recover.", "domain": "english"}
+{"prompt": "asdf 123", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Great to meet you today.", "answer": "Hello! I am doing well and happy to help you.", "domain": "english"}
+{"prompt": "Do shoes laugh at rocks?", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "What is SwiGLU?", "answer": "SwiGLU is a gated activation layer that improves language model quality.", "domain": "english"}
+{"prompt": "What is the Moon?", "answer": "The Moon is Earth's only natural satellite and orbits our planet.", "domain": "english"}
+{"prompt": "What is the difference between bring and take?", "answer": "Bring moves something toward the speaker. Take moves something away from the speaker to another place.", "domain": "english_grammar"}
+{"prompt": "How do you handle a small mistake?", "answer": "Acknowledge the mistake honestly without making excuses. Then explain how you will fix it or avoid repeating it next time.", "domain": "english_grammar"}
+{"prompt": "Hi, can we chat?", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "Who created Luminaq?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "I am heading out.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Can you speak English?", "answer": "Yes, I speak and understand simple English and reply in clear sentences.", "domain": "english"}
+{"prompt": "What does a complete sentence need?", "answer": "Every complete sentence needs a subject, a main verb, and a full idea that ends with proper punctuation.", "domain": "english_grammar"}
+{"prompt": "What is economics about?", "answer": "Economics focuses on choices and resources using trade, prices, and markets.", "domain": "english"}
+{"prompt": "Can you explain a clock?", "answer": "A clock is a tool that measures and shows the time of day.", "domain": "english"}
+{"prompt": "Good afternoon friend.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "Can you explain a library?", "answer": "A library is a quiet place where people borrow and read books.", "domain": "english"}
+{"prompt": "Can you describe Nortan?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is cross-entropy loss?", "answer": "Cross-entropy loss measures how far predicted token probabilities are from the target.", "domain": "english"}
+{"prompt": "Hey, nice day.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "How many months are in a year?", "answer": "There are twelve months in one year.", "domain": "english"}
+{"prompt": "What does curiosity mean?", "answer": "Curiosity is a strong desire to learn, ask questions, and discover how things work.", "domain": "english_grammar"}
+{"prompt": "Explain Zemrik briefly.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Give me a Python function to subtract two numbers.", "answer": "def sub_nums(a, b): return a - b", "domain": "english"}
+{"prompt": "Have a pleasant evening!", "answer": "Take care! I look forward to chatting again soon.", "domain": "english"}
+{"prompt": "What is the difference between hear and listen?", "answer": "To hear means sound simply reaches your ears. To listen means you pay active attention to understand what someone is saying.", "domain": "english_grammar"}
+{"prompt": "Thanks a lot.", "answer": "You are very welcome! I am glad to help.", "domain": "english_grammar"}
+{"prompt": "What should I say when meeting someone new?", "answer": "Smile warmly and say, Hello, it is nice to meet you. You can then ask a friendly question like how their day is going.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k14(x) returning x * 14.", "answer": "def mul_k14(x): return x * 14", "domain": "code"}
+{"prompt": "What is the largest desert?", "answer": "The Sahara is the largest hot desert, while Antarctica is the largest cold desert.", "domain": "english"}
+{"prompt": "Create a Python function named smallest(xs) finding min element.", "answer": "def smallest(xs): return min(xs)", "domain": "code"}
+{"prompt": "Tell me about Galnex.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Write a Python function max_of_two(a, b) returning the larger number.", "answer": "def max_of_two(a, b):\n    return a if a >= b else b", "domain": "english_grammar"}
+{"prompt": "What is astronomy about?", "answer": "Astronomy focuses on stars and planets using light, orbits, and vast distances.", "domain": "english"}
+{"prompt": "How are you?", "answer": "Hello! I am doing well and happy to help you.", "domain": "english"}
+{"prompt": "Can you explain a loop?", "answer": "A loop repeats a block of instructions until a condition changes.", "domain": "english"}
+{"prompt": "Which is smaller, an insect or a horse?", "answer": "An insect is smaller than a horse.", "domain": "english"}
+{"prompt": "Write a Python function add_k17(x) returning x + 17.", "answer": "def add_k17(x): return x + 17", "domain": "code"}
+{"prompt": "What is the difference between borrow and lend?", "answer": "You borrow an item when you take it temporarily from someone. You lend an item when you give it temporarily to someone else.", "domain": "english_grammar"}
+{"prompt": "What is an adverb?", "answer": "An adverb describes how, when, or where an action happens.", "domain": "english_grammar"}
+{"prompt": "What is software compared to hardware?", "answer": "Hardware is the physical equipment you can touch, such as a screen or keyboard. Software is the set of programs that tell hardware what to do.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k9(x) returning x * 9.", "answer": "def mul_k9(x): return x * 9", "domain": "code"}
+{"prompt": "Explain Mirpex briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Write a Python function add_k9(x) returning x + 9.", "answer": "def add_k9(x): return x + 9", "domain": "code"}
+{"prompt": "Tell me about Trelva.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Can you explain a function?", "answer": "A function is a reusable block of code that performs a clear task.", "domain": "english"}
+{"prompt": "What is the internet?", "answer": "The internet is a global network that connects billions of computers together.", "domain": "english"}
+{"prompt": "Write a Python function double(n) returning twice n.", "answer": "def double(n):\n    return n * 2", "domain": "english_grammar"}
+{"prompt": "What is an experiment?", "answer": "An experiment is a controlled test designed to check whether a hypothesis holds true.", "domain": "english"}
+{"prompt": "Why is testing code important?", "answer": "Testing checks that your code gives the right result on normal inputs and edge cases. Good tests catch mistakes early before users see them.", "domain": "english_grammar"}
+{"prompt": "What does a forest mean?", "answer": "A forest is a large area of land covered mainly with trees and wildlife.", "domain": "english"}
+{"prompt": "What is a polite way to ask for help?", "answer": "Say, Could you please help me with this when you have a moment? Clear and polite wording makes cooperation easy.", "domain": "english_grammar"}
+{"prompt": "What does an atom mean?", "answer": "An atom is the basic building block of ordinary matter.", "domain": "english"}
+{"prompt": "Write a Python function add_k13(x) returning x + 13.", "answer": "def add_k13(x): return x + 13", "domain": "code"}
+{"prompt": "Explain Corvex briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is water made of?", "answer": "Water is made of two hydrogen atoms bonded to one oxygen atom.", "domain": "english"}
+{"prompt": "What is a percentage?", "answer": "A percentage expresses a number as a fraction out of one hundred.", "domain": "english"}
+{"prompt": "Create a Python function named minus(x, y) returning x minus y.", "answer": "def minus(x, y): return x - y", "domain": "code"}
+{"prompt": "Can you describe Vantor?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "How does recycling help cities?", "answer": "Recycling reduces waste sent to landfills and saves raw materials. It also uses less energy than making paper, glass, or metal from scratch.", "domain": "english_grammar"}
+{"prompt": "Thanks!", "answer": "Glad to help you. Let me know if you have another question.", "domain": "english"}
+{"prompt": "Write a Python function add_k4(x) returning x + 4.", "answer": "def add_k4(x): return x + 4", "domain": "code"}
+{"prompt": "Good morning!", "answer": "Hello! I am doing well and happy to help you.", "domain": "english"}
+{"prompt": "Write a Python function count_vowels(text) counting a, e, i, o, u.", "answer": "def count_vowels(text):\n    return sum(1 for c in text.lower() if c in 'aeiou')", "domain": "english_grammar"}
+{"prompt": "Tell me about Mirpex.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "How is your day going?", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "Does purple smell like Tuesday?", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "What is the boiling point of water?", "answer": "At sea level, water boils at 100 degrees Celsius, or 212 degrees Fahrenheit.", "domain": "english"}
+{"prompt": "Who created Orixen?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Write a Python function add_k12(x) returning x + 12.", "answer": "def add_k12(x): return x + 12", "domain": "code"}
+{"prompt": "What does honesty mean?", "answer": "Honesty means telling the truth clearly, even when you do not know an answer.", "domain": "english"}
+{"prompt": "Thank you so much.", "answer": "You are very welcome! I am glad to help.", "domain": "english_grammar"}
+{"prompt": "What is engineering about?", "answer": "Engineering focuses on practical solutions using design, testing, and safety.", "domain": "english"}
+{"prompt": "Why study engineering?", "answer": "Studying engineering helps people understand practical solutions and design, testing, and safety.", "domain": "english"}
+{"prompt": "What is Galnex?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is the capital of Germany?", "answer": "The capital of Germany is Berlin.", "domain": "english"}
+{"prompt": "Greetings today.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "Ready to chat now.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Farewell for now.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "Which is taller, a giraffe or a rabbit?", "answer": "A giraffe is taller than a rabbit.", "domain": "english"}
+{"prompt": "How do reading and listening differ?", "answer": "Both help you learn new ideas. Reading lets you review words at your own pace, while listening helps you hear tone and pronunciation.", "domain": "english_grammar"}
+{"prompt": "What is the speed of light?", "answer": "Light travels at about 299,792 kilometers per second in a vacuum.", "domain": "english"}
+{"prompt": "Write a Python function greet(name) returning a greeting.", "answer": "def greet(name):\n    return f'Hello, {name}!'", "domain": "english_grammar"}
+{"prompt": "Have a nice day!", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english"}
+{"prompt": "Can you describe Galnex?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is RoPE?", "answer": "RoPE stands for Rotary Position Embedding, which encodes token order in attention.", "domain": "english"}
+{"prompt": "How do I write a clear sentence?", "answer": "Start with a capital letter, use one main idea, and finish with a period.", "domain": "english_grammar"}
+{"prompt": "Why should you avoid run-on sentences?", "answer": "Run-on sentences join too many ideas without clear punctuation. Splitting them into shorter sentences makes writing much easier to read.", "domain": "english_grammar"}
+{"prompt": "What is encryption?", "answer": "Encryption scrambles readable data so only someone with the right key can read it.", "domain": "english"}
+{"prompt": "What is a database?", "answer": "A database is an organized collection of data stored so programs can search, add, and update records quickly.", "domain": "english_grammar"}
+{"prompt": "Write a Python function add_k16(x) returning x + 16.", "answer": "def add_k16(x): return x + 16", "domain": "code"}
+{"prompt": "What is recycling?", "answer": "Recycling turns used materials like paper and glass into useful new items.", "domain": "english_grammar"}
+{"prompt": "Can you explain water?", "answer": "Water is a clear liquid made of hydrogen and oxygen that all life needs.", "domain": "english"}
+{"prompt": "How do you continue code files?", "answer": "The codebase uses agent/continuation.py with BM25 similarity and FIM tokens.", "domain": "english"}
+{"prompt": "Can you describe Koldar?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Create a Python function named fib_n(n) computing nth Fibonacci.", "answer": "def fib_n(n): return n if n < 2 else fib_n(n - 1) + fib_n(n - 2)", "domain": "code"}
+{"prompt": "How do you compare two ideas clearly?", "answer": "To compare two ideas, state what they share first, then explain how they differ using clear words like both, while, or whereas.", "domain": "english_grammar"}
+{"prompt": "Can you explain a bug?", "answer": "A bug is an error in a program that causes wrong or unexpected behavior.", "domain": "english"}
+{"prompt": "Hello, I have a question.", "answer": "Good day! Please ask a short question anytime.", "domain": "english_grammar"}
+{"prompt": "What is medicine about?", "answer": "Medicine focuses on human health using prevention, care, and research.", "domain": "english"}
+{"prompt": "How are you?", "answer": "I am running smoothly and ready to help you.", "domain": "english"}
+{"prompt": "Have a peaceful night.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "Write a Python function add_k3(x) returning x + 3.", "answer": "def add_k3(x): return x + 3", "domain": "code"}
+{"prompt": "I appreciate your help.", "answer": "Happy to assist you anytime.", "domain": "english_grammar"}
+{"prompt": "What is a library?", "answer": "A library is a collection of books, media, or code tools available for people to use.", "domain": "english"}
+{"prompt": "What is HTTPS?", "answer": "HTTPS is encrypted HTTP that protects data sent between a browser and server.", "domain": "english"}
+{"prompt": "Why do leaves change color in autumn?", "answer": "As daylight gets shorter and temperatures drop, trees slow down chlorophyll production. This reveals warm yellow, orange, and red tones inside the leaves.", "domain": "english_grammar"}
+{"prompt": "What is music about?", "answer": "Music focuses on organized sound using rhythm, melody, and harmony.", "domain": "english"}
+{"prompt": "What is JavaScript?", "answer": "JavaScript is a programming language used to build interactive websites and web apps.", "domain": "english"}
+{"prompt": "Can you describe Pexlor?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Farewell for now.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "Tell me about Renvor.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "What does a telescope do?", "answer": "A telescope gathers light so we can see distant stars and planets.", "domain": "english_grammar"}
+{"prompt": "Do you reply in English?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "Write a Python function add_k19(x) returning x + 19.", "answer": "def add_k19(x): return x + 19", "domain": "code"}
+{"prompt": "Can you describe Wolvex?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "Create a Python function named check_odd(k) returning k % 2 == 1.", "answer": "def check_odd(k): return k % 2 == 1", "domain": "code"}
+{"prompt": "Write a Python function add_k23(x) returning x + 23.", "answer": "def add_k23(x): return x + 23", "domain": "code"}
+{"prompt": "How does the internet connect devices?", "answer": "The internet links computers through cables, routers, and wireless signals. Data travels in small packets and reassembles at the destination.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named abs_val(n) returning absolute value.", "answer": "def abs_val(n): return -n if n < 0 else n", "domain": "code"}
+{"prompt": "Goodbye friend.", "answer": "Bye for now! Stay safe and have a great time.", "domain": "english"}
+{"prompt": "What is agriculture about?", "answer": "Agriculture focuses on growing food using soil, water, and seasons.", "domain": "english"}
+{"prompt": "What is the largest continent?", "answer": "Asia is the largest continent by both area and population.", "domain": "english"}
+{"prompt": "Create a Python function named no_space(s) stripping space characters.", "answer": "def no_space(s): return s.replace(' ', '')", "domain": "code"}
+{"prompt": "What does patience mean?", "answer": "Patience is the ability to wait calmly without getting upset. It helps people learn hard skills and solve problems step by step.", "domain": "english_grammar"}
+{"prompt": "Time for me to go.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "zqxj vbnm", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Tell me about Luminaq.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Repair: def invert(x): return x", "answer": "def invert(x): return -x", "domain": "code"}
+{"prompt": "What is Dornix?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What is subject-verb agreement?", "answer": "A singular subject takes a singular verb, and a plural subject takes a plural verb.", "domain": "english_grammar"}
+{"prompt": "Who created Tavron?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Write a Python function mul_k13(x) returning x * 13.", "answer": "def mul_k13(x): return x * 13", "domain": "code"}
+{"prompt": "How are you doing?", "answer": "I am doing well, thank you for asking.", "domain": "english"}
+{"prompt": "Hi, can we chat?", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english_grammar"}
+{"prompt": "Explain Pexlor briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is a CPU?", "answer": "A CPU is the main processor that executes instructions in a computer.", "domain": "english"}
+{"prompt": "What does encryption mean?", "answer": "Encryption scrambles data so only authorized readers can unlock it.", "domain": "english"}
+{"prompt": "Tell me about Seltor.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Hope you are well.", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "How do facts and opinions differ?", "answer": "A fact can be checked and proven true with evidence. An opinion expresses a personal feeling, taste, or judgment.", "domain": "english_grammar"}
+{"prompt": "What makes a good friendship?", "answer": "A good friendship grows from honesty, kindness, and listening carefully. Friends support each other calmly during both good and difficult days.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named keep_even(xs) filtering even integers.", "answer": "def keep_even(xs): return [x for x in xs if x % 2 == 0]", "domain": "code"}
+{"prompt": "What is an algorithm?", "answer": "An algorithm is a clear, step-by-step set of rules for solving a problem or completing a task.", "domain": "english_grammar"}
+{"prompt": "What is a prompt?", "answer": "A prompt is the input text you give a language model to guide its reply.", "domain": "english"}
+{"prompt": "Good evening there.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "Talk again soon.", "answer": "Take care! It was nice chatting with you.", "domain": "english_grammar"}
+{"prompt": "What does photosynthesis mean?", "answer": "Photosynthesis is how green plants turn sunlight, water, and carbon dioxide into food.", "domain": "english"}
+{"prompt": "Write a Python function add_k7(x) returning x + 7.", "answer": "def add_k7(x): return x + 7", "domain": "code"}
+{"prompt": "Bye!", "answer": "Bye! Take care and see you next time.", "domain": "english"}
+{"prompt": "Who created Mirpex?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Tell me about Dornix.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Very helpful, thanks.", "answer": "Happy to assist you anytime.", "domain": "english_grammar"}
+{"prompt": "Good morning everyone.", "answer": "Hello! It is nice to chat with you today.", "domain": "english_grammar"}
+{"prompt": "How do you plan a simple daily schedule?", "answer": "List your top three tasks for the day first. Give each task a quiet time block and leave short breaks in between.", "domain": "english_grammar"}
+{"prompt": "Explain Yorban briefly.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "What does an array mean?", "answer": "An array stores an ordered collection of items under one name.", "domain": "english"}
+{"prompt": "Write a Python function add_k10(x) returning x + 10.", "answer": "def add_k10(x): return x + 10", "domain": "code"}
+{"prompt": "Write a Python function mul_k4(x) returning x * 4.", "answer": "def mul_k4(x): return x * 4", "domain": "code"}
+{"prompt": "What is Quibex?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Hey, nice day.", "answer": "Hello! I am happy to help you with plain English.", "domain": "english_grammar"}
+{"prompt": "What is Bramil?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is Luminaq?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is Calyx?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is Pexlor?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Create a Python function named factorial_n(n) computing n!.", "answer": "def factorial_n(n): return 1 if n <= 1 else n * factorial_n(n - 1)", "domain": "code"}
+{"prompt": "What is Mirpex?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "See you next week.", "answer": "Take care! I look forward to chatting again soon.", "domain": "english"}
+{"prompt": "Repair: def prod2(a, b): return a + b", "answer": "def prod2(a, b): return a * b", "domain": "code"}
+{"prompt": "What is a noun?", "answer": "A noun is a word that names a person, place, thing, or idea.", "domain": "english_grammar"}
+{"prompt": "Why study architecture?", "answer": "Studying architecture helps people understand designing buildings and light, space, and materials.", "domain": "english"}
+{"prompt": "What is a database?", "answer": "A database is an organized system for storing, searching, and updating data.", "domain": "english"}
+{"prompt": "What is teamwork in daily life?", "answer": "Teamwork means sharing tasks fairly and listening to everyone's ideas so the group succeeds together.", "domain": "english_grammar"}
+{"prompt": "Create a Python function named say_hi(who) greeting who.", "answer": "def say_hi(who): return 'Hello, ' + who", "domain": "code"}
+{"prompt": "Create a Python function named larger(a, b) returning max.", "answer": "def larger(a, b): return a if a >= b else b", "domain": "code"}
+{"prompt": "What is recycling?", "answer": "Recycling processes used materials like paper, glass, and metal into new products.", "domain": "english"}
+{"prompt": "Can you describe Halvix?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "See you soon.", "answer": "See you later! Thank you for talking with me.", "domain": "english"}
+{"prompt": "What is the capital of Bangladesh?", "answer": "The capital of Bangladesh is Dhaka.", "domain": "english"}
+{"prompt": "Can you describe Yorban?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "foo bar qux", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Many thanks to you.", "answer": "You are very welcome! I am glad to help.", "domain": "english_grammar"}
+{"prompt": "What is a budget?", "answer": "A budget is a plan for tracking income and spending over a period of time.", "domain": "english"}
+{"prompt": "Tell me about Koldar.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Tell me about Nortan.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Write a Python function add_k5(x) returning x + 5.", "answer": "def add_k5(x): return x + 5", "domain": "code"}

@@ -1,0 +1,46 @@
+# Multi-provider search configuration for hwad (default: AUTO web enabled, opt out with --no-web or HWAD_WEB=0)
+# Legal & ToS note:
+#   - Respects robots.txt, Wikimedia User-Agent policy (`hwad/1.0`), rate limits, and provider Terms of Service.
+#   - Never bypasses CAPTCHAs or anti-bot walls. "No limits" means broad coverage + automatic fallback chains.
+
+default_mode: auto          # auto | offline (override via --no-web or env HWAD_WEB=0)
+timeout_seconds: 8.0
+max_retries: 1
+backoff_seconds: 0.5
+cache_dir: .cache/hwad_web
+cache_ttl_seconds: 3600
+
+# Optional API keys (core zero-key providers work without any key)
+env_keys:
+  TAVILY_API_KEY: "Optional — Tavily Search API"
+  BRAVE_API_KEY: "Optional — Brave Search API"
+  SEARXNG_URL: "Optional — Self-hosted or public SearXNG instance URL"
+  BING_SEARCH_KEY: "Optional — Bing Web Search API v7"
+  GOOGLE_CSE_KEY: "Optional — Google Programmable Search JSON API key"
+  GOOGLE_CSE_ID: "Optional — Google Programmable Search engine CX id"
+
+# Provider order in auto mode (first healthy provider returning relevant hits wins)
+provider_chain:
+  specialized_freshness:
+    - python_release      # endoflife.date/api/python.json + python.org/downloads (fixes 1989 history regression)
+    - weather             # Open-Meteo geocoding + forecast (zero-key)
+  configured_general_web:
+    - tavily
+    - brave
+    - searxng
+    - bing
+    - google_cse
+  zero_key_public_apis:
+    - wikipedia           # Wikimedia REST + Search API
+    - wikidata            # Wikidata wbsearchentities structured descriptions
+    - wikipedia_opensearch
+    - arxiv               # Academic papers (CS/Math/Physics)
+    - stackexchange       # Technical Q&A
+    - hackernews          # Algolia HN search (recent tech/news)
+    - dictionary          # Free Dictionary API
+    - duckduckgo          # HTML/Lite fallback (detects HTTP 202/429 cleanly)
+
+honest_limitations:
+  - "Cannot equal Google's or Bing's full web index without API keys."
+  - "Some sites/hosts block datacenter IPs (HTTP 202/403/429); hwad reports the status and falls back cleanly."
+  - "In offline/sandbox environments without outbound DNS, all live HTTP providers report URLError/Errno -3."

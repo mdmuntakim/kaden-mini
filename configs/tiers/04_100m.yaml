@@ -1,0 +1,11 @@
+name: hwad-100m
+vocab_size: 32000
+num_layers: 12
+hidden_size: 768
+num_heads: 12
+num_kv_heads: 4
+intermediate_size: 2048
+max_seq_len: 2048
+tie_word_embeddings: true
+target_tokens: 3000000000
+status: config_ready_requires_pytorch_gpu

@@ -1,0 +1,11 @@
+name: hwad-10m
+vocab_size: 8192
+num_layers: 6
+hidden_size: 320
+num_heads: 8
+num_kv_heads: 4
+intermediate_size: 960
+max_seq_len: 1024
+tie_word_embeddings: true
+target_tokens: 250000000
+status: config_ready_requires_pytorch_gpu

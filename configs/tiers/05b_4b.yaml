@@ -1,0 +1,12 @@
+name: hwad-4b
+vocab_size: 128000
+num_layers: 36
+hidden_size: 2560
+num_heads: 20
+num_kv_heads: 4
+intermediate_size: 9728
+max_seq_len: 32768
+tie_word_embeddings: false
+target_tokens: 10000000000000
+status: config_ready_requires_multigpu_cluster
+notes: "Dense Llama/Qwen-style flagship (~4.03B params, GQA 20:4, SwiGLU, RMSNorm, QK-Norm, RoPE 32K). Training from scratch to compete with Qwen3-4B (~36T tokens) requires frontier GPU cluster compute."

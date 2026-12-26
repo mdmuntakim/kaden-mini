@@ -1,0 +1,31 @@
+{
+  "status": "accepted",
+  "reason": "ACCEPTED: val_ce improved (10.8386 -> 9.0432), in-domain held (10/10), zero collapse.",
+  "warm_start": true,
+  "lr_peak": 0.0005,
+  "seed": 42,
+  "steps": 20,
+  "elapsed_seconds": 0.7,
+  "current_model": "models/hwad1_100k.gguf",
+  "candidate_model": "/tmp/hwad1_cand_demo.gguf",
+  "current_val_ce": 10.8386,
+  "current_val_ppl": 50947.58,
+  "candidate_val_ce": 9.0432,
+  "candidate_val_ppl": 8460.59,
+  "current_in_domain": "10/10",
+  "candidate_in_domain": "10/10",
+  "candidate_degenerate": 0,
+  "train_tokens": 990,
+  "val_tokens": 990,
+  "kept_paragraphs": 1,
+  "sources": [
+    {
+      "source": "data/hwad1_val.txt",
+      "license": "CC0-1.0",
+      "fetched_at": "2026-12-26T01:43:30.635329+00:00",
+      "sha256": "9284b3a632f19edd1c6f7026eda217ca360924719e9e5d5dd57c8c7cc8b305d9",
+      "raw_bytes": 1984,
+      "kept_paragraphs": 1
+    }
+  ]
+}

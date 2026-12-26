@@ -1,0 +1,21 @@
+# Post-Training & Route A / Route B Recipe for hwad-4b
+routes:
+  route_a_from_scratch:
+    description: "Full pretraining from random init (requires frontier GPU cluster)."
+    pretrain_tokens: 36000000000000   # ~36T tokens to match/exceed Qwen3-4B
+    est_h100_gpu_hours_40pct_mfu: 594000
+    stages:
+      - pretrain_broad (FineWeb-Edu + FineWeb-2 + Stack v2 + OpenWebMath + arXiv)
+      - midtrain_high_quality (upweight code, math, multilingual, long-context 32K)
+      - sft_thinking_and_direct (2M+ curated instruction + tool-call + CoT examples)
+      - distillation (filtered teacher responses for hard code & math)
+      - dpo_orpo (preference alignment for helpfulness, honesty, safety)
+      - rlvr (sandboxed unit-test execution + math verifier rewards via GRPO/RFT)
+  route_b_pragmatic_base:
+    description: "Highest-probability path with moderate compute: start from a permissive Apache-2.0 4B base (e.g., Qwen3-4B) and run superior continued pretraining + SFT + RLVR + distillation. Always disclose base model and license."
+    est_h100_gpu_hours_post_train: 2000-15000
+    stages:
+      - continued_pretraining_code_math (100B-500B high-signal tokens)
+      - sft_verified_cot_and_tools (500K-2M unit-test-verified examples)
+      - dpo_preference_tuning (honesty, citations, refusal safety)
+      - rlvr_code_and_math (sandboxed Python tests + SymPy/exact math verifier)

@@ -1,0 +1,20 @@
+User: Write a Python function to compute power of two.
+AI: def pow2(n):
+    return 2 ** n
+
+User: Explain: enumerate(seq)
+AI: Yields (index, value) pairs while iterating over a sequence.
+
+User: Fix this bug: def is_zero(n): return n != 0
+AI: def is_zero(n):
+    return n == 0
+
+<|fim_prefix|>def half(x):
+    <|fim_suffix|><|fim_middle|>return x / 2
+
+User: Write a Python function to repeat a string n times.
+AI: def repeat(s, n):
+    return s * n
+
+User: Explain: sorted(xs, reverse=True)
+AI: Returns a new list sorted in descending order.

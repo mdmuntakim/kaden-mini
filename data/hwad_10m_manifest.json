@@ -1,0 +1,10 @@
+{
+  "lm_prose_lines": 4400,
+  "train_pairs_total": 520,
+  "val_pairs_total": 60,
+  "canonical_identity": 10,
+  "decontamination_eval_prompts": 580,
+  "decontamination_non_canon_overlaps": 0,
+  "train_sha256": "ed55873c156af289433164114236a428754d76b5ccc09084ddac800381975cdf",
+  "val_sha256": "16f119e52279c25b507a51cca29512cde1ad470ac09b5e45ee9a7921b2c8bb06"
+}

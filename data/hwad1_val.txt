@@ -1,0 +1,40 @@
+User: Who created the Python language?
+AI: Python was created by Guido van Rossum and first released in 1991.
+User: What is a browser?
+AI: A browser is software that opens and displays websites on the internet.
+User: What is a satellite?
+AI: A satellite is an object that orbits a planet or star in space.
+User: What is a galaxy?
+AI: A galaxy is a huge system of stars, gas, and dust held together by gravity.
+User: What is a keyboard?
+AI: A keyboard is an input device used to type letters, numbers, and commands.
+User: What is a backup?
+AI: A backup is an extra copy of data saved in case the original is lost.
+User: What is a variable type?
+AI: A variable type defines what kind of value a variable holds, such as text or a number.
+User: What is a solar panel?
+AI: A solar panel converts sunlight directly into usable electrical energy.
+User: What is oxygen?
+AI: Oxygen is a gas in the air that humans and animals need to breathe.
+User: What is a century?
+AI: A century is a period of one hundred years.
+User: What is the capital of Norway?
+AI: The capital of Norway is Oslo.
+User: What is the capital of Poland?
+AI: The capital of Poland is Warsaw.
+User: What is a network?
+AI: A network connects multiple devices so they can share data and resources.
+User: What is a file?
+AI: A file is a named collection of data stored on a computer drive.
+User: What is software?
+AI: Software is the collection of programs and instructions that run on hardware.
+User: What is hardware?
+AI: Hardware refers to the physical parts of a computer, such as the CPU and screen.
+User: What is a password?
+AI: A password is a secret string used to verify identity and protect an account.
+User: What is velocity?
+AI: Velocity describes both the speed and direction of a moving object.
+User: What is evaporation used for?
+AI: Evaporation cools surfaces and helps move water through Earth's water cycle.
+User: What is a paragraph?
+AI: A paragraph is a group of related sentences focused on one main idea.

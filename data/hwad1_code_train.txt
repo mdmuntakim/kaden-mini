@@ -1,0 +1,1939 @@
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)
+
+User: Write a Python function to multiply two numbers.
+AI: def multiply(a, b):
+    return a * b
+
+User: Write a Python function to subtract two numbers.
+AI: def subtract(a, b):
+    return a - b
+
+User: Write a Python function to divide safely.
+AI: def safe_div(a, b):
+    return None if b == 0 else a / b
+
+User: Write a Python function to square a number.
+AI: def square(x):
+    return x * x
+
+User: Write a Python function to cube a number.
+AI: def cube(x):
+    return x * x * x
+
+User: Write a Python function to check if a number is even.
+AI: def is_even(n):
+    return n % 2 == 0
+
+User: Write a Python function to check if a number is odd.
+AI: def is_odd(n):
+    return n % 2 != 0
+
+User: Write a Python function to compute absolute value.
+AI: def my_abs(x):
+    return -x if x < 0 else x
+
+User: Write a Python function to return the minimum of a list.
+AI: def find_min(nums):
+    m = nums[0]
+    for x in nums:
+        if x < m:
+            m = x
+    return m
+
+User: Write a Python function to sum all items in a list.
+AI: def sum_list(nums):
+    total = 0
+    for x in nums:
+        total += x
+    return total
+
+User: Write a Python function to count odd numbers in a list.
+AI: def count_odds(nums):
+    return sum(1 for x in nums if x % 2 != 0)
+
+User: Write a Python function to compute average of a list.
+AI: def mean(nums):
+    return sum(nums) / len(nums)
+
+User: Write a Python function to clamp a number between low and high.
+AI: def clamp(x, low, high):
+    return max(low, min(high, x))
+
+User: Write a Python function to capitalize words in a string.
+AI: def title_case(s):
+    return s.title()
+
+User: Write a Python function to count characters in a string.
+AI: def char_count(s):
+    return len(s)
+
+User: Write a Python function to join strings with commas.
+AI: def join_csv(items):
+    return ','.join(items)
+
+User: Write a Python function to check prefix of a string.
+AI: def starts(s, prefix):
+    return s.startswith(prefix)
+
+User: Write a Python function to remove duplicate items preserving order.
+AI: def unique(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+User: Write a Python function to flatten one level of nested lists.
+AI: def flatten(nested):
+    return [x for row in nested for x in row]
+
+User: Write a Python function to swap two keys in a dict.
+AI: def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+User: Write a Python function for linear search.
+AI: def linear_search(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+User: Write a Python function for area of a rectangle.
+AI: def rect_area(w, h):
+    return w * h
+
+User: Write a Python function for perimeter of a rectangle.
+AI: def rect_perimeter(w, h):
+    return 2 * (w + h)
+
+User: Write a Python function to convert minutes to seconds.
+AI: def min_to_sec(m):
+    return m * 60
+
+User: Write a Python function to convert kilometers to meters.
+AI: def km_to_m(km):
+    return km * 1000
+
+User: Write a simple Python Counter class.
+AI: class SimpleCounter:
+    def __init__(self):
+        self.n = 0
+    def inc(self):
+        self.n += 1
+        return self.n
+
+User: Write a JavaScript function to double a number.
+AI: function doubleNum(x) {
+  return x * 2;
+}
+
+User: Write a C function to return the smaller of two ints.
+AI: int min_int(int a, int b) {
+    return a < b ? a : b;
+}
+
+User: Write a bash command to count lines in a file.
+AI: wc -l file.txt
+
+User: Write a minimal HTML button element.
+AI: <button type="button">Click</button>
+
+User: Fix this bug: def inc(x): return x - 1
+AI: def inc(x):
+    return x + 1
+
+User: Fix this bug: def dec(x): return x + 1
+AI: def dec(x):
+    return x - 1
+
+User: Fix this bug: def is_positive(x): return x < 0
+AI: def is_positive(x):
+    return x > 0
+
+User: Fix this bug: def area(w, h): return w + h
+AI: def area(w, h):
+    return w * h
+
+User: Fix this bug: def first(xs): return xs[1]
+AI: def first(xs):
+    return xs[0]
+
+User: Fix this bug: def last(xs): return xs[0]
+AI: def last(xs):
+    return xs[-1]
+
+User: Explain: len(items)
+AI: Returns the number of elements in items.
+
+User: Explain: [x * 2 for x in nums]
+AI: Creates a new list containing each element of nums multiplied by 2.
+
+User: Explain: dict.get('k', 0)
+AI: Returns the value for key 'k', or 0 if the key is missing.
+
+User: Explain: try / except ZeroDivisionError
+AI: Catches division-by-zero errors so the program does not crash.
+
+<|fim_prefix|>def triple(x):
+    <|fim_suffix|><|fim_middle|>return x * 3
+
+<|fim_prefix|>def greet(name):
+    <|fim_suffix|><|fim_middle|>return f'Hello, {name}!'
+
+<|fim_prefix|>def is_empty(xs):
+    <|fim_suffix|><|fim_middle|>return len(xs) == 0
+
+<|fim_prefix|>def double_list(xs):
+    return [<|fim_suffix|> for x in xs]<|fim_middle|>x * 2
+
+<|fim_prefix|>def square_sum(a, b):
+    <|fim_suffix|><|fim_middle|>return a * a + b * b
+
+<|fim_prefix|>for i in range(5):
+    <|fim_suffix|><|fim_middle|>print(i)

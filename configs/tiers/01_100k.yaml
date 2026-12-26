@@ -1,0 +1,11 @@
+name: hwad-100k
+vocab_size: 512
+num_layers: 3
+hidden_size: 48
+num_heads: 4
+num_kv_heads: 4
+intermediate_size: 120
+max_seq_len: 96
+tie_word_embeddings: true
+target_tokens: 2000000
+status: trained_verified_numpy_gguf

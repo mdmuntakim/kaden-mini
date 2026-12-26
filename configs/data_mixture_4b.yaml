@@ -1,0 +1,72 @@
+# License-clean data mixture recipe for hwad-4b (CPT + Midtrain + SFT + RLVR + DPO)
+# Every stage MUST pass:
+#   1. PII & secret regex scrubbing (scripts/data_pipeline.py)
+#   2. Exact SHA-256 + MinHash near-dedup (threshold 0.85)
+#   3. N-gram eval decontamination (13-gram / normalized substring overlap against ALL evals)
+#   4. Per-shard manifest with source, license, SHA-256 hash, date, and token count
+
+cpt_and_midtrain_route_b:
+  total_target_tokens: 200_000_000_000   # 200B high-signal tokens (range: 100B-500B)
+  mixture:
+    - source: "The Stack v2 (permissive licenses only: MIT, Apache-2.0, BSD-2/3, ISC)"
+      weight: 0.30
+      license: "permissive-oss"
+      focus: "Multi-language code, git commits, unit tests, docstrings"
+    - source: "OpenWebMath + ProofPile-2 + arXiv (CS/Math/Physics)"
+      weight: 0.20
+      license: "open/public-research"
+      focus: "Formal math, symbolic derivations, problem solving"
+    - source: "Synthetic Textbooks & Verified CoT (filtered by execution/answer checks)"
+      weight: 0.20
+      license: "synthetic-verified"
+      focus: "Step-by-step reasoning, debugging, test-driven repair"
+    - source: "FineWeb-Edu + Cosmopedia (high quality classifier top 20%)"
+      weight: 0.15
+      license: "ODC-By / Apache-2.0"
+      focus: "Broad factual knowledge, clean prose, technical docs"
+    - source: "StackExchange / Official Docs (API, Python, C++, Rust, Linux, SQL)"
+      weight: 0.08
+      license: "CC-BY-SA-4.0 (attribution required)"
+      focus: "Practical debugging, error messages, architecture Q&A"
+    - source: "Multilingual high-quality web/parallel data"
+      weight: 0.07
+      license: "open/permissive"
+      focus: "Non-English comprehension & cross-lingual transfer"
+
+post_training_mixture:
+  sft_verified_examples: 1_500_000
+  thinking_to_direct_ratio: 0.55   # 55% <think>...</think> CoT, 45% direct concise responses
+  categories:
+    - name: "unit_test_verified_code_and_repair"
+      weight: 0.35
+      verifier: "sandboxed pytest/assert execution with hidden tests"
+    - name: "verified_math_and_logic_cot"
+      weight: 0.25
+      verifier: "exact numeric + SymPy equivalence"
+    - name: "general_chat_instruction_and_honesty"
+      weight: 0.20
+      verifier: "rubric + hallucination/uncertainty checks"
+    - name: "tool_calling_and_agentic_repair"
+      weight: 0.12
+      verifier: "schema validation + sandboxed test->fix->pass loop"
+    - name: "rag_with_citations_and_long_context"
+      weight: 0.08
+      verifier: "citation grounding + needle-in-haystack checks"
+
+rlvr_stage:
+  algorithm: "GRPO (group size G=8..16, KL beta=0.01..0.04, clip eps=0.2)"
+  reward_hacking_guards:
+    - "Hidden held-out unit tests separate from prompt examples"
+    - "AST check rejecting forbidden imports / file / network access"
+    - "Subprocess timeout (5s default) and memory cap"
+    - "Length/repetition penalty to prevent verbose reward-gaming"
+
+decontamination_targets:
+  - "HumanEval / HumanEval+"
+  - "MBPP / MBPP+"
+  - "LiveCodeBench"
+  - "SWE-bench-Lite"
+  - "MMLU-Pro / GPQA / ARC-C / HellaSwag"
+  - "GSM8K / MATH / AIME / BBH"
+  - "FLORES-200 / Belebele / XNLI"
+  - "benchmarks/compare_qwen4b.py (internal coding & reasoning suites)"

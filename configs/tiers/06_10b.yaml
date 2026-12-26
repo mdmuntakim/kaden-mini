@@ -1,0 +1,11 @@
+name: hwad-10b
+vocab_size: 100000
+num_layers: 36
+hidden_size: 4096
+num_heads: 32
+num_kv_heads: 8
+intermediate_size: 11008
+max_seq_len: 16384
+tie_word_embeddings: false
+target_tokens: 500000000000
+status: config_ready_requires_cluster

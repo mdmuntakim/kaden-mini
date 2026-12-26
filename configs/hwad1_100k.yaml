@@ -1,0 +1,27 @@
+model:
+  name: hwad1
+  vocab_size: 512
+  tokenizer: pure-bpe-byte-fallback
+  num_layers: 3
+  hidden_size: 48
+  num_attention_heads: 4
+  num_kv_heads: 4
+  intermediate_size: 120
+  max_seq_len: 96
+  rope_theta: 10000.0
+  rms_norm_eps: 1.0e-5
+  tie_embeddings: true
+  qk_norm: true
+  residual_init_scale: true
+  z_loss_weight: 0.0001
+  expected_params: 104472
+
+training:
+  seed: 42
+  steps: 1200
+  batch_size: 16
+  seq_len: 64
+  peak_lr: 0.005
+  weight_decay: 0.02
+  lr_schedule: wsd
+  decouple_weight_decay: true

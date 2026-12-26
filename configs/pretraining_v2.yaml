@@ -1,0 +1,23 @@
+training:
+  seed: 1337
+  sequence_length: 4096
+  global_batch_tokens: 1048576
+  micro_batch_size: 1
+  gradient_accumulation_steps: 32
+  lr_schedule: wsd
+  wsd_decay_ratio: 0.2
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  grad_clip: 1.0
+  warmup_steps: 1000
+  max_steps: 50000
+  log_interval: 10
+  eval_interval: 500
+  save_interval: 1000
+  num_workers: 4
+  bf16: true
+  activation_checkpointing: true

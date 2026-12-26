@@ -1,0 +1,28 @@
+{
+  "license": "CC0-1.0 (original synthetic training examples)",
+  "held_out_separation": "Disjoint from benchmarks/hwad1_code_eval.py novel test prompts",
+  "files": {
+    "code_train": {
+      "path": "data/hwad1_code_train.txt",
+      "bytes": 50029,
+      "sha256": "4702fa5704364a98f7d928a2c2b76328117403004e732effe46f45ad647d0d19"
+    },
+    "hybrid_train": {
+      "path": "data/hwad1_hybrid_train.txt",
+      "bytes": 72691,
+      "sha256": "a4563e6183b04a49655c5bcbb6d3a5fb53b20a0705c83ec10609657b63aa82b2"
+    },
+    "code_val": {
+      "path": "data/hwad1_code_val.txt",
+      "bytes": 538,
+      "sha256": "124b8d5a14b02ea32623930664829767aee81287183eea5538676d8954740ee4"
+    }
+  },
+  "counts": {
+    "identity_and_core_qa": 10,
+    "code_pairs": 30,
+    "bugfix_and_explain_pairs": 10,
+    "fim_examples": 6,
+    "val_snippets": 6
+  }
+}

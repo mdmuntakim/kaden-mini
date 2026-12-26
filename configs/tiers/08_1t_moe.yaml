@@ -1,0 +1,14 @@
+name: hwad-1t-moe
+vocab_size: 128000
+num_layers: 96
+hidden_size: 8192
+num_heads: 64
+num_kv_heads: 8
+intermediate_size: 14336
+max_seq_len: 65536
+tie_word_embeddings: false
+moe:
+  num_experts: 32
+  top_k: 2
+target_tokens: 15000000000000
+status: blueprint_requires_frontier_datacenter

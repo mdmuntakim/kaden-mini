@@ -1,0 +1,62 @@
+# Permissively licensed 4B-class base model candidates for Route B
+# Selection rule: evaluate EVERY candidate on the exact same held-out harness
+# (`benchmarks/compare_qwen4b.py`) before choosing. Always disclose base model & license.
+# NOTE: No candidate has been locally downloaded or benchmarked in this offline CPU sandbox.
+
+selection_criteria:
+  primary_metric: "win_rate_gain_per_gpu_hour_on_coding_and_reasoning"
+  hard_constraints:
+    - "Permissive commercial license (Apache-2.0 or MIT preferred; avoid restrictive NC/custom limits)"
+    - "Single unified model supporting chat + coding + reasoning + tool calling"
+    - "Native context >= 32K tokens (or clean YaRN/RoPE extension to 32K-128K)"
+    - "Full provenance & base disclosure in MODEL_CARD.md (never claim from-scratch)"
+
+candidates:
+  - name: "Qwen3-4B"
+    params: "4.0B (dense)"
+    license: "Apache-2.0"
+    native_context: 32768
+    notes: "Strongest baseline on coding/reasoning/thinking mode; beating it means pushing past it via superior targeted CPT + verified RFT/RLVR + test-time compute (or eval on non-Qwen domains)."
+    status: "not_evaluated_locally"
+
+  - name: "Qwen2.5-3B"
+    params: "3.1B (dense)"
+    license: "Qwen Research License / check model card for commercial terms"
+    native_context: 32768
+    notes: "Older generation; larger gap to Qwen3-4B, useful as a secondary CPT ablation target."
+    status: "not_evaluated_locally"
+
+  - name: "Phi-4-mini"
+    params: "3.8B (dense)"
+    license: "MIT"
+    native_context: 131072
+    notes: "Very clean MIT license and strong math/synthetic-textbook inductive bias; strong Route B candidate for CPT + RLVR."
+    status: "not_evaluated_locally"
+
+  - name: "Llama-3.2-3B"
+    params: "3.2B (dense)"
+    license: "Llama 3.2 Community License"
+    native_context: 131072
+    notes: "Smaller than 4B and non-Apache license; weaker coding baseline than 4B peers."
+    status: "not_evaluated_locally"
+
+  - name: "Gemma-3-4B"
+    params: "4.0B (multimodal/dense)"
+    license: "Gemma Terms of Use"
+    native_context: 131072
+    notes: "Strong general/multilingual foundation; verify custom Gemma terms before redistribution."
+    status: "not_evaluated_locally"
+
+  - name: "SmolLM3-3B"
+    params: "3.0B (dense)"
+    license: "Apache-2.0"
+    native_context: 65536
+    notes: "Fully open data/recipe Apache-2.0 model; lower raw capacity than 4B, best for transparent ablation."
+    status: "not_evaluated_locally"
+
+recommended_experiment:
+  command: >
+    python3 benchmarks/compare_qwen4b.py
+    --hwad-endpoint http://localhost:8000/v1 --hwad-model <candidate>
+    --qwen-endpoint http://localhost:8001/v1 --qwen-model Qwen/Qwen3-4B
+    --mode both --out models/base_candidate_<name>.json

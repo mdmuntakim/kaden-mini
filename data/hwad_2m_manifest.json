@@ -1,0 +1,13 @@
+{
+  "license": "repo-internal / synthetic-clean (all code unit-test verified in subprocess)",
+  "code_verified_kept": 95,
+  "code_rejected_failed_test": 0,
+  "code_decontaminated": 94,
+  "english_decontaminated": 362,
+  "train_pairs_total": 412,
+  "val_pairs_total": 44,
+  "decontamination_eval_prompts_checked": 580,
+  "decontamination_non_canon_overlaps": 0,
+  "train_sha256": "ed9ed303cc6d38defd487b607b2f43a4051bdecb10e5aad48a8993f51a9c487d",
+  "val_sha256": "f168b9500dcb83339b5ed5499fdd92dc709ab284a6b4d3235cb4a27c73a08396"
+}

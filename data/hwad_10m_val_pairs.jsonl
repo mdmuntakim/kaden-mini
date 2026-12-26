@@ -1,0 +1,60 @@
+{"prompt": "Can you describe Farnok?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What does a bug mean?", "answer": "A bug is an error in a program that causes wrong or unexpected behavior.", "domain": "english"}
+{"prompt": "Write a Python function add(a, b) that returns their sum.", "answer": "def add(a, b):\n    return a + b", "domain": "english_grammar"}
+{"prompt": "Write a Python function factorial(n) using a loop.", "answer": "def factorial(n):\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res", "domain": "english_grammar"}
+{"prompt": "What do trees give us?", "answer": "Trees give us shade, wood, clean air, and homes for birds.", "domain": "english_grammar"}
+{"prompt": "Can we chat in English?", "answer": "Yes, I speak and understand simple English and reply in clear sentences.", "domain": "english"}
+{"prompt": "What is the Sun?", "answer": "The Sun is a medium-sized star at the center of our solar system.", "domain": "english"}
+{"prompt": "All the best to you.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "How do you write a clear question?", "answer": "Start with a question word such as who, what, when, where, why, or how, keep one main topic, and end with a question mark.", "domain": "english_grammar"}
+{"prompt": "How many hours are in a day?", "answer": "There are twenty-four hours in one day.", "domain": "english"}
+{"prompt": "Write a Python function first_item(items) returning the first element or None.", "answer": "def first_item(items):\n    return items[0] if items else None", "domain": "english_grammar"}
+{"prompt": "What gas do humans breathe in?", "answer": "Humans breathe in oxygen from the air to power their cells.", "domain": "english"}
+{"prompt": "How many degrees are in a circle?", "answer": "A full circle contains 360 degrees.", "domain": "english"}
+{"prompt": "Why are verbs important?", "answer": "Verbs show the action or state of the subject in a sentence.", "domain": "english_grammar"}
+{"prompt": "Tell me about Quibex.", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "That helped me.", "answer": "Anytime! It is a pleasure to assist you.", "domain": "english"}
+{"prompt": "What is evaporation?", "answer": "Evaporation is when liquid water turns into water vapor and rises into the air.", "domain": "english"}
+{"prompt": "Can you describe Dornix?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "999 888 777", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
+{"prompt": "Explain Wolvex briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Can you explain the internet?", "answer": "The internet is a global network that connects millions of computers.", "domain": "english"}
+{"prompt": "What does a dictionary mean?", "answer": "A dictionary maps unique keys to values for fast lookup.", "domain": "english"}
+{"prompt": "That makes sense.", "answer": "Great! Let me know what you want to explore next.", "domain": "english"}
+{"prompt": "What is an adjective?", "answer": "An adjective is a word that describes a noun, such as tall, warm, or quiet.", "domain": "english_grammar"}
+{"prompt": "Give a short description of a morning.", "answer": "Morning brings fresh air and soft light across the sky. Birds sing as the day begins.", "domain": "english"}
+{"prompt": "Can you describe Mirpex?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Tell me about Yorban.", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Do you speak English clearly?", "answer": "Yes, I speak simple English and aim for clean, readable sentences.", "domain": "english_grammar"}
+{"prompt": "Time for me to go.", "answer": "See you soon! Thank you for talking with hwad.", "domain": "english_grammar"}
+{"prompt": "What is fine-tuning?", "answer": "Fine-tuning trains a pretrained model further on a focused dataset or task.", "domain": "english"}
+{"prompt": "Why study medicine?", "answer": "Studying medicine helps people understand human health and prevention, care, and research.", "domain": "english"}
+{"prompt": "Explain Calyx briefly.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Repair: def even_ok(n): return n % 2 == 1", "answer": "def even_ok(n): return n % 2 == 0", "domain": "code"}
+{"prompt": "Write a Python function is_palindrome(s) checking letters forward and back.", "answer": "def is_palindrome(s):\n    return s == s[::-1]", "domain": "english_grammar"}
+{"prompt": "Why study biology?", "answer": "Studying biology helps people understand living organisms and cells, genes, and ecosystems.", "domain": "english"}
+{"prompt": "How many days are in a week?", "answer": "There are seven days in one week.", "domain": "english"}
+{"prompt": "Create a Python function named check_even(k) returning k % 2 == 0.", "answer": "def check_even(k): return k % 2 == 0", "domain": "code"}
+{"prompt": "Can you explain a river?", "answer": "A river is a natural stream of fresh water flowing toward a lake or sea.", "domain": "english"}
+{"prompt": "How big are you?", "answer": "I have roughly 104K parameters, which keeps me fast and lightweight on CPU.", "domain": "english"}
+{"prompt": "What is a tokenizer?", "answer": "A tokenizer splits text into numeric token IDs that a neural network can read.", "domain": "english"}
+{"prompt": "What is two plus two?", "answer": "Two plus two equals four.", "domain": "english"}
+{"prompt": "Who created Pexlor?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Create a Python function named sq_val(v) returning v * v.", "answer": "def sq_val(v): return v * v", "domain": "code"}
+{"prompt": "What does honesty mean?", "answer": "Honesty means speaking truthfully and admitting when you are uncertain. It builds trust between friends, families, and teams.", "domain": "english_grammar"}
+{"prompt": "See you later friend.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "Explain Quibex briefly.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Do you understand English?", "answer": "Yes, English is my main language, and I aim for clean, readable replies.", "domain": "english"}
+{"prompt": "How many continents are there?", "answer": "There are seven continents on Earth.", "domain": "english"}
+{"prompt": "What is Vantor?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Who created Bexlor?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What does music mean?", "answer": "Music is the art of arranging sounds in rhythm and melody.", "domain": "english"}
+{"prompt": "Leaving now, bye.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english"}
+{"prompt": "What is history about?", "answer": "History focuses on past human events using records, artifacts, and timelines.", "domain": "english"}
+{"prompt": "Write a Python function is_positive(n) returning True when n > 0.", "answer": "def is_positive(n):\n    return n > 0", "domain": "english_grammar"}
+{"prompt": "Catch you tomorrow.", "answer": "Goodbye! Have a wonderful rest of your day.", "domain": "english_grammar"}
+{"prompt": "Write a Python function mul_k10(x) returning x * 10.", "answer": "def mul_k10(x): return x * 10", "domain": "code"}
+{"prompt": "Who created Wolvex?", "answer": "I do not know about that yet, because I am a small English model.", "domain": "english"}
+{"prompt": "When do you use a period?", "answer": "Use a period at the end of a complete statement.", "domain": "english_grammar"}
+{"prompt": "Why study literature?", "answer": "Studying literature helps people understand written stories and themes, characters, and style.", "domain": "english"}
+{"prompt": "How can I wash hands?", "answer": "Wet your hands with clean water, apply soap, scrub for twenty seconds, and rinse well.", "domain": "english"}

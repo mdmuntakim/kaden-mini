@@ -1,0 +1,44 @@
+{"prompt": "Create a Python class Holder storing x in self.x.", "answer": "class Holder:\n    def __init__(self, x): self.x = x", "domain": "code"}
+{"prompt": "Repair: def pwr2(x): return x + x", "answer": "def pwr2(x): return x * x", "domain": "code"}
+{"prompt": "What is magnetism?", "answer": "Magnetism is a force produced by moving electric charges that attracts or repels metals.", "domain": "english"}
+{"prompt": "What is debugging?", "answer": "Debugging is the process of finding and fixing errors in a program.", "domain": "english"}
+{"prompt": "Which is faster, a jet plane or a snail?", "answer": "A jet plane is faster than a snail.", "domain": "english"}
+{"prompt": "Tell me about Bexlor.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is a learning rate?", "answer": "The learning rate controls how large each weight update step is during training.", "domain": "english"}
+{"prompt": "Create a Python function named cb_val(v) returning v ** 3.", "answer": "def cb_val(v): return v ** 3", "domain": "code"}
+{"prompt": "Who created Seltor?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Which is hotter, a campfire or an ice cube?", "answer": "A campfire is hotter than an ice cube.", "domain": "english"}
+{"prompt": "Give me a Python function to multiply two numbers.", "answer": "def mul_nums(a, b): return a * b", "domain": "english"}
+{"prompt": "Who created Farnok?", "answer": "I have not learned facts about that topic, so I will not guess.", "domain": "english"}
+{"prompt": "Why study physics?", "answer": "Studying physics helps people understand motion and force and energy, mass, and clear equations.", "domain": "english"}
+{"prompt": "Thank you!", "answer": "You are welcome! Let me know if you need anything else.", "domain": "english"}
+{"prompt": "How many minutes are in an hour?", "answer": "There are sixty minutes in one hour.", "domain": "english"}
+{"prompt": "What is energy?", "answer": "Energy is the capacity to do work or cause physical change.", "domain": "english"}
+{"prompt": "What is a prime number?", "answer": "A prime number is a whole number greater than one with only two factors: one and itself.", "domain": "english"}
+{"prompt": "Give me a Python function to check even numbers.", "answer": "def is_even(n): return n % 2 == 0", "domain": "english"}
+{"prompt": "What does a desert mean?", "answer": "A desert is a dry region that receives very little rain each year.", "domain": "english"}
+{"prompt": "What is Spenix?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "What is a map?", "answer": "A map is a visual representation of a geographic area showing features and locations.", "domain": "english"}
+{"prompt": "Create a Python function named vowel_cnt(s) counting vowels.", "answer": "def vowel_cnt(s): return sum(1 for c in s.lower() if c in 'aeiou')", "domain": "code"}
+{"prompt": "Can you describe Bexlor?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Write a Python function mul_k22(x) returning x * 22.", "answer": "def mul_k22(x): return x * 22", "domain": "code"}
+{"prompt": "Create a Python function named flip(s) returning reversed text.", "answer": "def flip(s): return s[::-1]", "domain": "code"}
+{"prompt": "What is chemistry about?", "answer": "Chemistry focuses on substances and reactions using atoms, bonds, and mixtures.", "domain": "english"}
+{"prompt": "What does a function mean?", "answer": "A function is a reusable block of code that performs a clear task.", "domain": "english"}
+{"prompt": "Greetings!", "answer": "Hi there! I am hwad, ready to answer in clear English.", "domain": "english"}
+{"prompt": "Can you describe Quibex?", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Write a Python function mul_k8(x) returning x * 8.", "answer": "def mul_k8(x): return x * 8", "domain": "code"}
+{"prompt": "Tell me about Zemrik.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Create a Python function named thrice(v) returning three times v.", "answer": "def thrice(v): return 3 * v", "domain": "code"}
+{"prompt": "Create a Python function named safe_divide(a, b) returning None on zero divisor.", "answer": "def safe_divide(a, b): return None if b == 0 else a / b", "domain": "code"}
+{"prompt": "Write a Python function add_k22(x) returning x + 22.", "answer": "def add_k22(x): return x + 22", "domain": "code"}
+{"prompt": "Can you explain patience?", "answer": "Patience is the ability to stay calm while waiting or learning something new.", "domain": "english"}
+{"prompt": "What is Renvor?", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "Tell me about Farnok.", "answer": "That subject is outside my small training set. You can try --web for live search.", "domain": "english"}
+{"prompt": "What is a virus?", "answer": "A virus is a tiny infectious agent that replicates inside living host cells.", "domain": "english"}
+{"prompt": "Tell me about Spenix.", "answer": "I cannot verify that topic right now, so I prefer to be honest and say I do not know.", "domain": "english"}
+{"prompt": "Catch you tomorrow.", "answer": "Take care! I look forward to chatting again soon.", "domain": "english"}
+{"prompt": "Do you know English words?", "answer": "I understand plain English questions and write short, clear answers.", "domain": "english"}
+{"prompt": "Create a Python function named times(x, y) multiplying x and y.", "answer": "def times(x, y): return x * y", "domain": "code"}
+{"prompt": "Write a Python function mul_k7(x) returning x * 7.", "answer": "def mul_k7(x): return x * 7", "domain": "code"}
+{"prompt": "blah blah 777", "answer": "I could not understand that clearly. Please ask a simple question in plain English.", "domain": "english"}
