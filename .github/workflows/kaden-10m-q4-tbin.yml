@@ -1,0 +1,139 @@
+name: Kaden Mini 10M Q4 TBIN (18000 steps)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_steps:
+        description: "Target training steps"
+        required: false
+        default: "18000"
+      seq_len:
+        description: "Sequence length (CPU uses 256 for speed; GPU uses 1024)"
+        required: false
+        default: "256"
+  schedule:
+    - cron: "30 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaden-mini-10m-q4-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  train-export-q4-tbin:
+    runs-on: ${{ vars.KADEN_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: kaden-mini
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyTorch, NumPy, and TBIN v1.1 wheel
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch numpy PyYAML
+          python -m pip install wheels/tbin-1.1.0-py3-none-any.whl
+
+      - name: Restore Kaden 10M Q4 checkpoint cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            kaden-mini/checkpoints/kaden-10m-v2/last.pt
+            kaden-mini/checkpoints/kaden-10m-v2/train_metrics.jsonl
+          key: kaden-10m-v2-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: kaden-10m-v2-${{ github.ref_name }}-
+
+      - name: Restore supercorpus shard cache
+        id: shard_cache
+        uses: actions/cache@v4
+        with:
+          path: kaden-mini/data/shards_10m_v2
+          key: kaden-10m-v2-shards-${{ hashFiles('kaden-mini/scripts/build_kaden_10m_supercorpus.py', 'kaden-mini/data/hwad1_train.txt', 'kaden-mini/data/hwad1_code_train.txt', 'kaden-mini/data/hwad1_hybrid_train.txt') }}-8192
+
+      - name: Build verified English + Python + Math super-corpus and shards
+        if: steps.shard_cache.outputs.cache-hit != 'true'
+        run: |
+          python -m scripts.build_kaden_10m_supercorpus \
+            --data-dir data \
+            --out data/kaden_10m_supercorpus.txt \
+            --repeat-structured 4
+          python -m scripts.prepare_shards \
+            --input data/kaden_10m_supercorpus.txt \
+            --out-dir data/shards_10m_v2 \
+            --vocab-size 8192
+
+      - name: Train Kaden Mini 10M (18,000 steps, resumable)
+        shell: bash
+        run: |
+          MAX_STEPS="${{ github.event.inputs.max_steps || '18000' }}"
+          SEQ_LEN="${{ github.event.inputs.seq_len || '256' }}"
+          flags=(
+            --config configs/tiers/03_10m.yaml
+            --data-dir data/shards_10m_v2
+            --ckpt-dir checkpoints/kaden-10m-v2
+            --resume checkpoints/kaden-10m-v2/last.pt
+            --batch-size 4
+            --seq-len "${SEQ_LEN}"
+            --max-steps "${MAX_STEPS}"
+            --max-seconds 17400
+            --warmup 400
+            --lr 0.0006
+            --save-every 250
+            --log-every 50
+            --eval-every 500
+            --eval-batches 4
+          )
+          if python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
+            flags+=(--bf16 --grad-ckpt)
+          else
+            flags+=(--cpu)
+          fi
+          echo "[kaden-q4] python -u -m scripts.train_pytorch_tier ${flags[*]}"
+          python -u -m scripts.train_pytorch_tier "${flags[@]}"
+
+      - name: Export Q4_0 .tbin v1.1 (no GGUF)
+        if: always()
+        run: |
+          if [ -f checkpoints/kaden-10m-v2/last.pt ]; then
+            python -m scripts.export_pytorch_to_tbin \
+              --ckpt checkpoints/kaden-10m-v2/last.pt \
+              --out dist/kaden-mini-10m-q4.tbin \
+              --quant q4_0 \
+              --codec RAW \
+              --tokenizer data/shards_10m_v2/tokenizer.json \
+              --metrics checkpoints/kaden-10m-v2/train_metrics.jsonl
+            tbin verify dist/kaden-mini-10m-q4.tbin
+            tbin inspect dist/kaden-mini-10m-q4.tbin
+          else
+            echo "No checkpoint found to export."
+          fi
+
+      - name: Run live grammar / Python / Math eval on Q4_0 .tbin
+        if: always()
+        run: |
+          if [ -f dist/kaden-mini-10m-q4.tbin ]; then
+            python -m scripts.chat_kaden_tbin dist/kaden-mini-10m-q4.tbin \
+              --eval \
+              --max-tokens 64 \
+              --temp 0.6 \
+              --out reports/kaden_10m_q4_eval.txt
+          fi
+
+      - name: Upload Kaden Mini 10M Q4_0 .tbin & metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaden-mini-10m-q4-tbin-${{ github.run_id }}
+          path: |
+            kaden-mini/dist/kaden-mini-10m-q4.tbin
+            kaden-mini/checkpoints/kaden-10m-v2/train_metrics.jsonl
+            kaden-mini/reports/kaden_10m_q4_eval.txt
+            kaden-mini/data/shards_10m_v2/manifest.json
+          if-no-files-found: warn
