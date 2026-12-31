@@ -1,0 +1,157 @@
+name: TBIN Q4 Speed Benchmark (Before vs After)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bench-tbin-q4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install NumPy, PyYAML, and TBIN v1.1 wheel
+        working-directory: kaden-mini
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy PyYAML
+          python -m pip install wheels/tbin-1.1.0-py3-none-any.whl
+
+      - name: Compile native C++20 Q4_0 kernel
+        working-directory: kaden-mini
+        run: |
+          g++ -std=c++20 -O3 -march=native -ffast-math -funroll-loops -fopenmp -fPIC -shared \
+            scripts/kaden_q4_kernel.cpp -o scripts/libkaden_q4.so
+          ls -lh scripts/libkaden_q4.so
+
+      - name: Benchmark baseline (f8cf370) vs optimized NumPy vs C++20 Q4_0
+        working-directory: kaden-mini
+        run: |
+          git show f8cf370b511369f37dc3c0e43441783347941da4:kaden-mini/scripts/chat_kaden_tbin.py > /tmp/baseline_chat_kaden_tbin.py
+          python - << 'PYEOF'
+          import importlib.util, json, sys, time, yaml
+          from pathlib import Path
+          import numpy as np
+          from tbin.spec import Codec
+          sys.path.insert(0, "scripts")
+          from export_pytorch_to_tbin import export_state_dict_to_tbin
+
+          cfg_raw = yaml.safe_load(Path("configs/tiers/03_10m.yaml").read_text())
+          mcfg = cfg_raw.get("model", cfg_raw)
+          V = int(mcfg["vocab_size"])
+          H = int(mcfg["hidden_size"])
+          L = int(mcfg["num_layers"])
+          nH = int(mcfg["num_heads"])
+          nKV = int(mcfg.get("num_kv_heads", nH))
+          I = int(mcfg["intermediate_size"])
+          D = H // nH
+          kv_dim = nKV * D
+
+          rng = np.random.default_rng(1234)
+          sd = {
+              "tok_emb.weight": (rng.standard_normal((V, H)).astype(np.float32) * 0.02),
+              "norm.weight": np.ones((H,), dtype=np.float32),
+          }
+          for i in range(L):
+              p = f"layers.{i}."
+              sd[p + "an.weight"] = np.ones((H,), dtype=np.float32)
+              sd[p + "fn.weight"] = np.ones((H,), dtype=np.float32)
+              sd[p + "attn.q_norm.weight"] = np.ones((D,), dtype=np.float32)
+              sd[p + "attn.k_norm.weight"] = np.ones((D,), dtype=np.float32)
+              sd[p + "attn.wq.weight"] = (rng.standard_normal((H, H)).astype(np.float32) * 0.02)
+              sd[p + "attn.wk.weight"] = (rng.standard_normal((kv_dim, H)).astype(np.float32) * 0.02)
+              sd[p + "attn.wv.weight"] = (rng.standard_normal((kv_dim, H)).astype(np.float32) * 0.02)
+              sd[p + "attn.wo.weight"] = (rng.standard_normal((H, H)).astype(np.float32) * 0.02)
+              sd[p + "ffn.wg.weight"] = (rng.standard_normal((I, H)).astype(np.float32) * 0.02)
+              sd[p + "ffn.wu.weight"] = (rng.standard_normal((I, H)).astype(np.float32) * 0.02)
+              sd[p + "ffn.wd.weight"] = (rng.standard_normal((H, I)).astype(np.float32) * 0.02)
+
+          model_path = Path("/tmp/kaden_bench_10m_q4.tbin")
+          export_state_dict_to_tbin(sd, {
+              "vocab_size": V,
+              "hidden_size": H,
+              "num_layers": L,
+              "num_heads": nH,
+              "num_kv_heads": nKV,
+              "intermediate_size": I,
+              "max_seq_len": int(mcfg.get("max_seq_len", 1024)),
+              "rope_theta": float(mcfg.get("rope_theta", 100000.0)),
+              "tie_word_embeddings": True,
+          }, model_path, quant="q4_0", codec=Codec.RAW)
+
+          spec = importlib.util.spec_from_file_location("baseline_tbin", "/tmp/baseline_chat_kaden_tbin.py")
+          base = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(base)
+          import chat_kaden_tbin as opt
+
+          meta_b, tensors_b, _ = base.load_kaden_tbin(model_path, verify=False)
+          m_base = base.KadenTBinModel(meta_b, tensors_b)
+          m_np, _, _ = opt.load_model(model_path, verify=False, engine="numpy")
+          m_cpp, _, _ = opt.load_model(model_path, verify=False, engine="cpp")
+
+          prompt = list(range(10, 50))
+          lb = m_base.forward_logits(prompt)
+          ln = m_np.forward_logits(prompt)
+          lc = m_cpp.forward_logits(prompt)
+          diff_np = float(np.max(np.abs(lb - ln)))
+          diff_cpp = float(np.max(np.abs(lb - lc)))
+
+          results = {
+              "parity": {
+                  "max_diff_numpy": round(diff_np, 9),
+                  "max_diff_cpp": round(diff_cpp, 9),
+              },
+              "benchmarks": [],
+          }
+
+          for n_gen in (80, 160):
+              _ = m_base.generate(prompt[:8], max_new_tokens=2, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              t0 = time.perf_counter()
+              gb = m_base.generate(prompt, max_new_tokens=n_gen, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              tb = time.perf_counter() - t0
+
+              _ = m_np.generate(prompt[:8], max_new_tokens=2, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              t1 = time.perf_counter()
+              gn = m_np.generate(prompt, max_new_tokens=n_gen, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              tn = time.perf_counter() - t1
+
+              _ = m_cpp.generate(prompt[:8], max_new_tokens=2, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              t2 = time.perf_counter()
+              gc = m_cpp.generate(prompt, max_new_tokens=n_gen, temperature=0.0, repetition_penalty=1.0, no_repeat_ngram=0, seed=42)
+              tc = time.perf_counter() - t2
+
+              row = {
+                  "gen_tokens": n_gen,
+                  "baseline_tok_s": round(n_gen / tb, 2),
+                  "baseline_s": round(tb, 4),
+                  "numpy_fast_tok_s": round(n_gen / tn, 2),
+                  "numpy_fast_s": round(tn, 4),
+                  "numpy_speedup_x": round(tb / tn, 2),
+                  "numpy_exact_match": (gb == gn),
+                  "cpp_q4_tok_s": round(n_gen / tc, 2),
+                  "cpp_q4_s": round(tc, 4),
+                  "cpp_speedup_x": round(tb / tc, 2),
+                  "cpp_exact_match": (gb == gc),
+              }
+              results["benchmarks"].append(row)
+
+          out_path = Path("reports/tbin_speed_bench.json")
+          out_path.parent.mkdir(parents=True, exist_ok=True)
+          out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+          print(json.dumps(results, indent=2))
+          PYEOF
+
+      - name: Upload benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: tbin-speed-bench-${{ github.run_id }}
+          path: kaden-mini/reports/tbin_speed_bench.json

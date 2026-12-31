@@ -41,6 +41,12 @@ jobs:
           python -m pip install torch numpy PyYAML
           python -m pip install wheels/tbin-1.1.0-py3-none-any.whl
 
+      - name: Compile optimized C++20 Q4_0 inference kernel
+        run: |
+          g++ -std=c++20 -O3 -march=native -ffast-math -funroll-loops -fopenmp -fPIC -shared \
+            scripts/kaden_q4_kernel.cpp -o scripts/libkaden_q4.so
+          ls -lh scripts/libkaden_q4.so
+
       - name: Restore Kaden 10M Q4 checkpoint cache
         uses: actions/cache@v4
         with:
@@ -115,24 +121,29 @@ jobs:
             echo "No checkpoint found to export."
           fi
 
-      - name: Run live grammar / Python / Math eval on Q4_0 .tbin
+      - name: Run live grammar / Python / Math eval & tok/s bench on optimized Q4_0 .tbin
         if: always()
         run: |
           if [ -f dist/kaden-mini-10m-q4.tbin ]; then
             python -m scripts.chat_kaden_tbin dist/kaden-mini-10m-q4.tbin \
+              --bench --max-tokens 160 --temp 0.0 --engine cpp
+            python -m scripts.chat_kaden_tbin dist/kaden-mini-10m-q4.tbin \
               --eval \
               --max-tokens 64 \
               --temp 0.6 \
+              --engine cpp \
               --out reports/kaden_10m_q4_eval.txt
           fi
 
-      - name: Upload Kaden Mini 10M Q4_0 .tbin & metrics
+      - name: Upload Kaden Mini 10M Q4_0 .tbin, C++20 kernel & metrics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kaden-mini-10m-q4-tbin-${{ github.run_id }}
           path: |
             kaden-mini/dist/kaden-mini-10m-q4.tbin
+            kaden-mini/scripts/libkaden_q4.so
+            kaden-mini/scripts/kaden_q4_kernel.cpp
             kaden-mini/checkpoints/kaden-10m-v2/train_metrics.jsonl
             kaden-mini/reports/kaden_10m_q4_eval.txt
             kaden-mini/data/shards_10m_v2/manifest.json
