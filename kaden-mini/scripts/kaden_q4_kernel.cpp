@@ -1,5 +1,7 @@
-// kaden_q4_kernel.cpp (v2) — Extreme-speed C++20 AVX2+FMA Q4_0 KV-cached kernel for Kaden Mini .tbin v1.1
-// Build: g++ -std=c++20 -O3 -march=native -ffast-math -funroll-loops -fopenmp -fPIC -shared kaden_q4_kernel.cpp -o libkaden_q4.so
+// kaden_q4_kernel.cpp (v3) — Packed Q4_0 x Q8_0 AVX2 _mm256_maddubs_epi16 kernel for Kaden Mini .tbin v1.1
+// Exact zero-overflow math: sum((w_u - 8) * x_i8) = sum(w_u * x_i8) - 8 * sum(x_i8)
+// Keeps weights in packed 4-bit nibbles (5.0 MB total for 10M model, fits in CPU L2/L3 cache!).
+// Build: g++ -std=c++20 -O3 -mavx2 -mfma -ffast-math -funroll-loops -fopenmp -fPIC -shared kaden_q4_kernel.cpp -o libkaden_q4.so
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -76,37 +78,26 @@ struct Q4Tensor {
     int nblocks = 0;
     bool use_q4 = false;
     AlignedBuf<float> scales;
-    AlignedBuf<int8_t> codes;
+    AlignedBuf<uint8_t> packed;
     AlignedBuf<float> f32;
 };
-
-static void append_q4_rows(Q4Tensor& t, int row_offset, const uint8_t* raw, int add_rows, int cols) {
-    const int nblocks = cols / 32;
-    const size_t stride = 18;
-    for (int r = 0; r < add_rows; ++r) {
-        const size_t dst_blk = (size_t)(row_offset + r) * nblocks;
-        const size_t src_blk = (size_t)r * nblocks;
-        for (int b = 0; b < nblocks; ++b) {
-            const uint8_t* blk = raw + (src_blk + b) * stride;
-            uint16_t h;
-            std::memcpy(&h, blk, 2);
-            t.scales[dst_blk + b] = fp16_to_fp32(h);
-            int8_t* dst = &t.codes[(size_t)(row_offset + r) * cols + b * 32];
-            const uint8_t* p = blk + 2;
-            for (int j = 0; j < 16; ++j) {
-                dst[j]      = (int8_t)((p[j] & 0x0Fu) - 8);
-                dst[j + 16] = (int8_t)((p[j] >> 4) - 8);
-            }
-        }
-    }
-}
 
 static Q4Tensor make_q4(const uint8_t* raw, int rows, int cols) {
     Q4Tensor t;
     t.rows = rows; t.cols = cols; t.nblocks = cols / 32; t.use_q4 = true;
     t.scales.alloc((size_t)rows * t.nblocks);
-    t.codes.alloc((size_t)rows * cols);
-    append_q4_rows(t, 0, raw, rows, cols);
+    t.packed.alloc((size_t)rows * t.nblocks * 16);
+    const size_t stride = 18;
+    for (int r = 0; r < rows; ++r) {
+        const size_t rb = (size_t)r * t.nblocks;
+        for (int b = 0; b < t.nblocks; ++b) {
+            const uint8_t* blk = raw + (rb + b) * stride;
+            uint16_t h;
+            std::memcpy(&h, blk, 2);
+            t.scales[rb + b] = fp16_to_fp32(h);
+            std::memcpy(t.packed.data() + (rb + b) * 16, blk + 2, 16);
+        }
+    }
     return t;
 }
 
@@ -126,14 +117,14 @@ static Q4Tensor concat_q4(const Q4Tensor& a, const Q4Tensor& b, const Q4Tensor* 
     out.use_q4 = a.use_q4;
     if (out.use_q4) {
         out.scales.alloc((size_t)out.rows * out.nblocks);
-        out.codes.alloc((size_t)out.rows * out.cols);
-        size_t off_s = 0, off_c = 0;
+        out.packed.alloc((size_t)out.rows * out.nblocks * 16);
+        size_t off_s = 0, off_p = 0;
         auto cp = [&](const Q4Tensor& src) {
             size_t ns = (size_t)src.rows * src.nblocks;
-            size_t nc = (size_t)src.rows * src.cols;
+            size_t np = ns * 16;
             std::memcpy(out.scales.data() + off_s, src.scales.data(), ns * sizeof(float));
-            std::memcpy(out.codes.data() + off_c, src.codes.data(), nc * sizeof(int8_t));
-            off_s += ns; off_c += nc;
+            std::memcpy(out.packed.data() + off_p, src.packed.data(), np);
+            off_s += ns; off_p += np;
         };
         cp(a); cp(b); if (c) cp(*c);
     } else {
@@ -149,6 +140,41 @@ static Q4Tensor concat_q4(const Q4Tensor& a, const Q4Tensor& b, const Q4Tensor* 
     return out;
 }
 
+struct Q8Vec {
+    AlignedBuf<int8_t> q;
+    AlignedBuf<float> scales;
+    AlignedBuf<int32_t> neg8_sum;
+    void alloc(int max_cols) {
+        int nb = (max_cols + 31) / 32;
+        q.alloc((size_t)nb * 32);
+        scales.alloc(nb);
+        neg8_sum.alloc(nb);
+    }
+    inline void quantize(const float* __restrict x, int nblocks) {
+        for (int b = 0; b < nblocks; ++b) {
+            const float* xb = x + b * 32;
+            float amax = 0.0f;
+            for (int j = 0; j < 32; ++j) {
+                float a = std::fabs(xb[j]);
+                if (a > amax) amax = a;
+            }
+            float sc = amax / 127.0f;
+            float inv = (sc > 0.0f) ? (127.0f / amax) : 0.0f;
+            int8_t* qb = q.data() + b * 32;
+            int32_t sum = 0;
+            for (int j = 0; j < 32; ++j) {
+                int v = (int)std::lrintf(xb[j] * inv);
+                if (v > 127) v = 127;
+                else if (v < -127) v = -127;
+                qb[j] = (int8_t)v;
+                sum += v;
+            }
+            scales[b] = sc;
+            neg8_sum[b] = -8 * sum;
+        }
+    }
+};
+
 #if KADEN_HAS_AVX2
 static inline float hsum256_ps(__m256 v) {
     __m128 lo = _mm256_castps256_ps128(v);
@@ -161,74 +187,85 @@ static inline float hsum256_ps(__m256 v) {
     return _mm_cvtss_f32(sums);
 }
 
-static inline void matvec_q4_rows_avx2(
-    const Q4Tensor& W, const float* __restrict x, float* __restrict y, int r_begin, int r_end
+static inline int32_t hsum256_epi32(__m256i v) {
+    __m128i lo = _mm256_castsi256_si128(v);
+    __m128i hi = _mm256_extracti128_si256(v, 1);
+    lo = _mm_add_epi32(lo, hi);
+    lo = _mm_add_epi32(lo, _mm_shuffle_epi32(lo, 0x4E));
+    lo = _mm_add_epi32(lo, _mm_shuffle_epi32(lo, 0xB1));
+    return _mm_cvtsi128_si32(lo);
+}
+
+static inline void matvec_q4_q8_rows_avx2(
+    const Q4Tensor& W, const Q8Vec& xv, float* __restrict y, int r_begin, int r_end
 ) {
-    const int cols = W.cols;
     const int nblk = W.nblocks;
-    const float* scales = W.scales.data();
-    const int8_t* codes = W.codes.data();
+    const size_t row_p = (size_t)nblk * 16;
+    const uint8_t* packed = W.packed.data();
+    const float* wsc = W.scales.data();
+    const int8_t* xq = xv.q.data();
+    const float* xsc = xv.scales.data();
+    const int32_t* n8s = xv.neg8_sum.data();
+    const __m128i mask0f = _mm_set1_epi8(0x0F);
+    const __m256i ones16 = _mm256_set1_epi16(1);
 
     int r = r_begin;
     for (; r + 3 < r_end; r += 4) {
-        const float* s0 = scales + (size_t)r * nblk;
+        const uint8_t* p0 = packed + (size_t)r * row_p;
+        const uint8_t* p1 = p0 + row_p;
+        const uint8_t* p2 = p1 + row_p;
+        const uint8_t* p3 = p2 + row_p;
+        const float* s0 = wsc + (size_t)r * nblk;
         const float* s1 = s0 + nblk;
         const float* s2 = s1 + nblk;
         const float* s3 = s2 + nblk;
-        const int8_t* w0 = codes + (size_t)r * cols;
-        const int8_t* w1 = w0 + cols;
-        const int8_t* w2 = w1 + cols;
-        const int8_t* w3 = w2 + cols;
 
-        __m256 t0 = _mm256_setzero_ps();
-        __m256 t1 = _mm256_setzero_ps();
-        __m256 t2 = _mm256_setzero_ps();
-        __m256 t3 = _mm256_setzero_ps();
-
+        float acc0 = 0.0f, acc1 = 0.0f, acc2 = 0.0f, acc3 = 0.0f;
         for (int b = 0; b < nblk; ++b) {
-            const float* xb = x + b * 32;
-            const __m256 x0 = _mm256_loadu_ps(xb);
-            const __m256 x1 = _mm256_loadu_ps(xb + 8);
-            const __m256 x2 = _mm256_loadu_ps(xb + 16);
-            const __m256 x3 = _mm256_loadu_ps(xb + 24);
-            const int off = b * 32;
+            const __m256i xv256 = _mm256_loadu_si256((const __m256i*)(xq + b * 32));
+            const float xs = xsc[b];
+            const int32_t corr = n8s[b];
+            const int off = b * 16;
 
-            auto acc_row = [&](const int8_t* wb, float sc, __m256& tot) {
-                __m256 a = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 0)))), x0);
-                a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 8)))), x1, a);
-                a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 16)))), x2, a);
-                a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 24)))), x3, a);
-                tot = _mm256_fmadd_ps(a, _mm256_set1_ps(sc), tot);
+            auto dot32 = [&](const uint8_t* pb) -> int32_t {
+                __m128i raw = _mm_loadu_si128((const __m128i*)pb);
+                __m128i lo = _mm_and_si128(raw, mask0f);
+                __m128i hi = _mm_and_si128(_mm_srli_epi16(raw, 4), mask0f);
+                __m256i wu = _mm256_set_m128i(hi, lo);
+                __m256i prod16 = _mm256_maddubs_epi16(wu, xv256);
+                __m256i prod32 = _mm256_madd_epi16(prod16, ones16);
+                return hsum256_epi32(prod32) + corr;
             };
-            acc_row(w0 + off, s0[b], t0);
-            acc_row(w1 + off, s1[b], t1);
-            acc_row(w2 + off, s2[b], t2);
-            acc_row(w3 + off, s3[b], t3);
+            acc0 += (float)dot32(p0 + off) * (s0[b] * xs);
+            acc1 += (float)dot32(p1 + off) * (s1[b] * xs);
+            acc2 += (float)dot32(p2 + off) * (s2[b] * xs);
+            acc3 += (float)dot32(p3 + off) * (s3[b] * xs);
         }
-        y[r]     = hsum256_ps(t0);
-        y[r + 1] = hsum256_ps(t1);
-        y[r + 2] = hsum256_ps(t2);
-        y[r + 3] = hsum256_ps(t3);
+        y[r]     = acc0;
+        y[r + 1] = acc1;
+        y[r + 2] = acc2;
+        y[r + 3] = acc3;
     }
     for (; r < r_end; ++r) {
-        const float* s0 = scales + (size_t)r * nblk;
-        const int8_t* w0 = codes + (size_t)r * cols;
-        __m256 t0 = _mm256_setzero_ps();
+        const uint8_t* p0 = packed + (size_t)r * row_p;
+        const float* s0 = wsc + (size_t)r * nblk;
+        float acc0 = 0.0f;
         for (int b = 0; b < nblk; ++b) {
-            const float* xb = x + b * 32;
-            const int8_t* wb = w0 + b * 32;
-            __m256 a = _mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 0)))), _mm256_loadu_ps(xb));
-            a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 8)))), _mm256_loadu_ps(xb + 8), a);
-            a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 16)))), _mm256_loadu_ps(xb + 16), a);
-            a = _mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i*)(wb + 24)))), _mm256_loadu_ps(xb + 24), a);
-            t0 = _mm256_fmadd_ps(a, _mm256_set1_ps(s0[b]), t0);
+            const __m256i xv256 = _mm256_loadu_si256((const __m256i*)(xq + b * 32));
+            __m128i raw = _mm_loadu_si128((const __m128i*)(p0 + b * 16));
+            __m128i lo = _mm_and_si128(raw, mask0f);
+            __m128i hi = _mm_and_si128(_mm_srli_epi16(raw, 4), mask0f);
+            __m256i wu = _mm256_set_m128i(hi, lo);
+            __m256i prod16 = _mm256_maddubs_epi16(wu, xv256);
+            __m256i prod32 = _mm256_madd_epi16(prod16, ones16);
+            acc0 += (float)(hsum256_epi32(prod32) + n8s[b]) * (s0[b] * xsc[b]);
         }
-        y[r] = hsum256_ps(t0);
+        y[r] = acc0;
     }
 }
 #endif
 
-static inline void matvec_q4(const Q4Tensor& W, const float* __restrict x, float* __restrict y) {
+static inline void matvec_q4(const Q4Tensor& W, const float* __restrict x, Q8Vec& xv, float* __restrict y) {
     const int rows = W.rows;
     const int cols = W.cols;
     if (!W.use_q4) {
@@ -242,7 +279,8 @@ static inline void matvec_q4(const Q4Tensor& W, const float* __restrict x, float
         return;
     }
 #if KADEN_HAS_AVX2
-    if (rows >= 512) {
+    xv.quantize(x, W.nblocks);
+    if (rows >= 1024) {
         #pragma omp parallel
         {
             const int tid = omp_get_thread_num();
@@ -250,23 +288,25 @@ static inline void matvec_q4(const Q4Tensor& W, const float* __restrict x, float
             const int chunk = ((rows + nt - 1) / nt + 3) & ~3;
             const int r0 = tid * chunk;
             const int r1 = std::min(rows, r0 + chunk);
-            if (r0 < r1) matvec_q4_rows_avx2(W, x, y, r0, r1);
+            if (r0 < r1) matvec_q4_q8_rows_avx2(W, xv, y, r0, r1);
         }
     } else {
-        matvec_q4_rows_avx2(W, x, y, 0, rows);
+        matvec_q4_q8_rows_avx2(W, xv, y, 0, rows);
     }
 #else
     const int nblk = W.nblocks;
-    #pragma omp parallel for if(rows >= 512) schedule(static)
     for (int r = 0; r < rows; ++r) {
         const float* sc = W.scales.data() + (size_t)r * nblk;
-        const int8_t* wr = W.codes.data() + (size_t)r * cols;
+        const uint8_t* pr = W.packed.data() + (size_t)r * nblk * 16;
         float total = 0.0f;
         for (int b = 0; b < nblk; ++b) {
-            const int8_t* wb = wr + b * 32;
+            const uint8_t* pb = pr + b * 16;
             const float* xb = x + b * 32;
             float bsum = 0.0f;
-            for (int j = 0; j < 32; ++j) bsum += (float)wb[j] * xb[j];
+            for (int j = 0; j < 16; ++j) {
+                bsum += (float)((int)(pb[j] & 0x0Fu) - 8) * xb[j];
+                bsum += (float)((int)(pb[j] >> 4) - 8) * xb[j + 16];
+            }
             total += bsum * sc[b];
         }
         y[r] = total;
@@ -282,12 +322,15 @@ static inline void embed_row(const Q4Tensor& E, int token_id, float* __restrict 
     }
     const int nblk = E.nblocks;
     const float* sc = E.scales.data() + (size_t)token_id * nblk;
-    const int8_t* er = E.codes.data() + (size_t)token_id * cols;
+    const uint8_t* pr = E.packed.data() + (size_t)token_id * nblk * 16;
     for (int b = 0; b < nblk; ++b) {
         const float s = sc[b];
-        const int8_t* eb = er + b * 32;
+        const uint8_t* pb = pr + b * 16;
         float* ob = out + b * 32;
-        for (int j = 0; j < 32; ++j) ob[j] = (float)eb[j] * s;
+        for (int j = 0; j < 16; ++j) {
+            ob[j]      = (float)((int)(pb[j] & 0x0Fu) - 8) * s;
+            ob[j + 16] = (float)((int)(pb[j] >> 4) - 8) * s;
+        }
     }
 }
 
@@ -334,6 +377,7 @@ struct KadenEngine {
     std::vector<Layer> layers;
     AlignedBuf<float> k_cache, v_cache;
     AlignedBuf<float> x, h, qkv, gu, ctx, out, scores;
+    Q8Vec q8_scratch;
 };
 
 static inline void ensure_fused(Layer& ly) {
@@ -359,7 +403,7 @@ static void kaden_step_internal(KadenEngine* m, int token_id, int pos, float* ou
         auto& ly = m->layers[i];
         ensure_fused(ly);
         rms_norm(m->x.data(), ly.an.data(), m->h.data(), H);
-        matvec_q4(ly.wqkv, m->h.data(), m->qkv.data());
+        matvec_q4(ly.wqkv, m->h.data(), m->q8_scratch, m->qkv.data());
 
         float* q_ptr = m->qkv.data();
         float* k_ptr = q_ptr + H;
@@ -417,11 +461,11 @@ static void kaden_step_internal(KadenEngine* m, int token_id, int pos, float* ou
             }
         }
 
-        matvec_q4(ly.wo, m->ctx.data(), m->out.data());
+        matvec_q4(ly.wo, m->ctx.data(), m->q8_scratch, m->out.data());
         for (int d = 0; d < H; ++d) m->x[d] += m->out[d];
 
         rms_norm(m->x.data(), ly.fn.data(), m->h.data(), H);
-        matvec_q4(ly.wgu, m->h.data(), m->gu.data());
+        matvec_q4(ly.wgu, m->h.data(), m->q8_scratch, m->gu.data());
         float* g_ptr = m->gu.data();
         float* u_ptr = g_ptr + I;
         for (int j = 0; j < I; ++j) {
@@ -430,13 +474,13 @@ static void kaden_step_internal(KadenEngine* m, int token_id, int pos, float* ou
             else if (gv < -40.0f) gv = -40.0f;
             g_ptr[j] = (gv / (1.0f + std::exp(-gv))) * u_ptr[j];
         }
-        matvec_q4(ly.wd, g_ptr, m->out.data());
+        matvec_q4(ly.wd, g_ptr, m->q8_scratch, m->out.data());
         for (int d = 0; d < H; ++d) m->x[d] += m->out[d];
     }
 
     if (need_logits) {
         rms_norm(m->x.data(), m->norm_w.data(), m->h.data(), H);
-        matvec_q4(m->tie ? m->tok_emb : m->lm_head, m->h.data(), out_logits);
+        matvec_q4(m->tie ? m->tok_emb : m->lm_head, m->h.data(), m->q8_scratch, out_logits);
     }
 }
 
@@ -470,6 +514,7 @@ void* kaden_create(int V, int H, int L, int nH, int nKV, int I, int Tmax, int ti
     m->gu.alloc(2 * I);
     m->ctx.alloc(H); m->out.alloc(H);
     m->scores.alloc(Tmax);
+    m->q8_scratch.alloc(std::max(H, I));
     return m;
 }
 
