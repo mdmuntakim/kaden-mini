@@ -1,0 +1,13 @@
+{
+  "baseline_cpu": {
+    "steps_per_s": 1.84,
+    "tok_per_s": 1410.9
+  },
+  "fast_cpu": {
+    "steps_per_s": 2.53,
+    "tok_per_s": 1943.4
+  },
+  "speedup_x": 1.38,
+  "threads": 2,
+  "torch": "2.16.0+cpu"
+}

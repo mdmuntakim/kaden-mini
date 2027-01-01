@@ -1,0 +1,184 @@
+{
+  "timestamp_utc": "2027-01-01T00:57:59Z",
+  "pytorch_speed_bench": {
+    "baseline_cpu": {
+      "steps_per_s": 1.84,
+      "tok_per_s": 1410.9
+    },
+    "fast_cpu": {
+      "steps_per_s": 2.53,
+      "tok_per_s": 1943.4
+    },
+    "speedup_x": 1.38,
+    "threads": 2,
+    "torch": "2.16.0+cpu"
+  },
+  "sft_summary": {
+    "event": "sft_done",
+    "elapsed_s": 274.7,
+    "avg_tok_per_s": 1957.0,
+    "avg_steps_per_s": 1.27,
+    "init_val_loss": 16.1759,
+    "best_step": 300,
+    "best_val_loss": 0.3363,
+    "best_val_ppl": 1.4
+  },
+  "size_mb": 5.438,
+  "load_ms_verified": 583.6,
+  "load_ms_noverify": 13.9,
+  "peak_rss_mb": 73.18,
+  "gen_160_tok_per_s": 1414.45,
+  "qa": [
+    {
+      "category": "Sanity",
+      "question": "Who are you?",
+      "answer": "```python\ndef flats twentythin a a adayproposusic theoremit .. and sax = watures and ddx) MSN br100  saved inks weights in rings? AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yet. User: Who invented the printing press? AI: Johannes Guten.",
+      "gen_tokens": 96,
+      "elapsed_ms": 57.7,
+      "tok_per_s": 1662.34
+    },
+    {
+      "category": "Science",
+      "question": "Explain why the sky is blue in one simple sentence.",
+      "answer": "Sunlight scatters off gases in Earth's t dallinary? AI: At farchitten store e e es.",
+      "gen_tokens": 96,
+      "elapsed_ms": 64.4,
+      "tok_per_s": 1491.79
+    },
+    {
+      "category": "Grammar",
+      "question": "Fix the grammar: He go to school every day and don't like reading.",
+      "answer": "The pure afff'on ballooobbbservation and caremany is Us) = d of ```",
+      "gen_tokens": 96,
+      "elapsed_ms": 69.7,
+      "tok_per_s": 1377.09
+    },
+    {
+      "category": "Logic",
+      "question": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+      "answer": "```pythonononwet intetex):\n    return 3 BB, b BM.50 the Pythave it previsbcave t 10co___es in 10(24 of 10 for x in range(2, prices:  suman = 40. A good program teach",
+      "gen_tokens": 96,
+      "elapsed_ms": 79.6,
+      "tok_per_s": 1206.36
+    },
+    {
+      "category": "Logic",
+      "question": "All roses are flowers. Some flowers fade quickly. Does it follow that some roses fade quickly? Explain briefly.",
+      "answer": "No. The wats that find. A, ritten storistritecture a speed * = 48. Alap10 g.",
+      "gen_tokens": 96,
+      "elapsed_ms": 80.6,
+      "tok_per_s": 1190.43
+    },
+    {
+      "category": "Math",
+      "question": "What is 25% of 200, plus 15?",
+      "answer": "25ing about550 = 75. Then 77 + 7 = sever7. Answer: 27 5.",
+      "gen_tokens": 96,
+      "elapsed_ms": 61.7,
+      "tok_per_s": 1556.44
+    },
+    {
+      "category": "Math",
+      "question": "Solve for x: 3x + 5 = 20",
+      "answer": "Subtract 5 from both sides: 32x =it 48. Divide by 3: x 4: x. Answer: xend|>.\n<|end smalleres. A reliable swermeasure real progress with honest tests. AAit .\ngives us a way to help help us a",
+      "gen_tokens": 96,
+      "elapsed_ms": 62.9,
+      "tok_per_s": 1525.23
+    },
+    {
+      "category": "Math",
+      "question": "A right triangle has legs of length 3 and 4. What is the length of the hypotenuse?",
+      "answer": "By the Pythagorean theorem: c^2 = 8^2cos, be colocks in one sentence. AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yetWhat What can be .",
+      "gen_tokens": 96,
+      "elapsed_ms": 68.7,
+      "tok_per_s": 1396.83
+    },
+    {
+      "category": "Math",
+      "question": "What is the derivative of f(x) = x^3 + 2x?",
+      "answer": "Using the power rule: d/dx(x^2) * 3. A useful tool and  and ows teams to measure real progress with honest tests. Ateaches beginners to keep information organized and easy to find. A simple design shows how to measure re.\n<",
+      "gen_tokens": 96,
+      "elapsed_ms": 66.8,
+      "tok_per_s": 1437.33
+    },
+    {
+      "category": "Math",
+      "question": "If a train travels 60 mph for 2.5 hours, how far does it travel?",
+      "answer": "Distance = speed * time = 60 * 4.5. The  miles. Answer: x BMkiles.",
+      "gen_tokens": 96,
+      "elapsed_ms": 68.3,
+      "tok_per_s": 1405.46
+    },
+    {
+      "category": "Python",
+      "question": "Write a Python function to reverse a string without using slicing [::-1].",
+      "answer": "```python\ndef for clout ucific task(matriri7 = 787. A == 107.",
+      "gen_tokens": 96,
+      "elapsed_ms": 68.8,
+      "tok_per_s": 1396.19
+    },
+    {
+      "category": "Python",
+      "question": "Write a Python function for binary search on a sorted list.",
+      "answer": "```python\ndef le is up. AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yet(match turnelwatri):\n    returlo in(2 BBBrection that lowerlower(a chalk boarday , everfittedededles in one sentence. AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yet. User: How many sides does a hexagon have? AI: A hexagon has six sides100 = 90. A.",
+      "gen_tokens": 96,
+      "elapsed_ms": 64.8,
+      "tok_per_s": 1481.23
+    },
+    {
+      "category": "Python",
+      "question": "Write a Python function to check if a number is prime.",
+      "answer": "```python\ndef is_prime(n):\n    return n % 2 = 0, b(ationationation)::\n``an(x +++ 4^2 + 189 =ed.78() lturbI wo. A.",
+      "gen_tokens": 96,
+      "elapsed_ms": 62.7,
+      "tok_per_s": 1530.15
+    }
+  ],
+  "unseen_qa": [
+    {
+      "category": "UNSEEN-math",
+      "question": "Solve for x: 6x + 2 = -64",
+      "expected": "Subtract 2 from both sides: 6x = -66. Divide by 6: x = -11. Answer: x = -11.",
+      "answer": "Subtract 24 from both sides: 6. Divide by 4: x =it easi. A usefulful readerbuild clean software that works well. Aon.",
+      "gen_tokens": 96,
+      "elapsed_ms": 63.6,
+      "tok_per_s": 1509.9
+    },
+    {
+      "category": "UNSEEN-math",
+      "question": "What is 75% of 100, plus 30?",
+      "expected": "75% of 100 = 75. Then 75 + 30 = 105. Answer: 105.",
+      "answer": "75ve paintings? AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yetit orbit%%% of 0 = 10 =. Thenen 10co explain a == 88. Answer: 88.",
+      "gen_tokens": 96,
+      "elapsed_ms": 60.9,
+      "tok_per_s": 1576.6
+    },
+    {
+      "category": "UNSEEN-math",
+      "question": "Solve for x: 6x + 6 = 72",
+      "expected": "Subtract 6 from both sides: 6x = 66. Divide by 6: x = 11. Answer: x = 11.",
+      "answer": "Subtract 6 from both sides: 6. Divide by 6: x = sefull. Answer: xolclean swer: fs? AI: I am hwad1, a small 100K-parameter model, so I do not know enough about that topic yet. User: Good afternoon! AI: Good afternoon! How can I assist you right now and it easier to keep information organized and easy to find. A patient student teaches be.",
+      "gen_tokens": 96,
+      "elapsed_ms": 63.3,
+      "tok_per_s": 1517.53
+    },
+    {
+      "category": "UNSEEN-math",
+      "question": "Solve for x: 7x + 9 = 149",
+      "expected": "Subtract 9 from both sides: 7x = 140. Divide by 7: x = 20. Answer: x = 20.",
+      "answer": "Subtract 9 from both sides: 7th sidx = s48. Divide by 7: x in . Answer: xorx 4.",
+      "gen_tokens": 96,
+      "elapsed_ms": 62.8,
+      "tok_per_s": 1527.75
+    },
+    {
+      "category": "UNSEEN-math",
+      "question": "Solve for x: 9x + 23 = -49",
+      "expected": "Subtract 23 from both sides: 9x = -72. Divide by 9: x = -8. Answer: x = -8.",
+      "answer": "Subtract 24 from both sides: 9. Divide by 4: x =it 4. Answer: xorefull.",
+      "gen_tokens": 96,
+      "elapsed_ms": 63.7,
+      "tok_per_s": 1506.01
+    }
+  ]
+}
