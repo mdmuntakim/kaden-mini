@@ -1,0 +1,292 @@
+name: Evaluate 250M-token Model (Hard Questions + Efficiency)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  eval-250m-hard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy PyYAML tokenizers kaden-mini/wheels/tbin-1.1.0-py3-none-any.whl
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Compile C++20 v3 Q4_0 kernel
+        working-directory: kaden-mini
+        run: |
+          g++ -std=c++20 -O3 -march=native -ffast-math -funroll-loops -fopenmp -fPIC -shared \
+            scripts/kaden_q4_kernel.cpp -o scripts/libkaden_q4.so
+          ls -lh scripts/libkaden_q4.so
+
+      - name: Download latest 250M-token artifact (train-and-test.yml) and 18k artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/artifacts/train250m /tmp/artifacts/kaden18k
+          gh run download 53053209997 -D /tmp/artifacts/train250m || echo "train250m download skipped/failed"
+          gh run download 53057690335 -D /tmp/artifacts/kaden18k || echo "kaden18k download skipped/failed"
+          find /tmp/artifacts -maxdepth 4 -ls || true
+
+      - name: Run full inspection, efficiency benchmark, and hard Q&A evaluation
+        working-directory: kaden-mini
+        env:
+          OMP_NUM_THREADS: "2"
+        run: |
+          python - <<'PY'
+          import json, os, resource, subprocess, sys, time
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd()))
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
+
+          from tbin.reader import TBinReader
+          import chat_kaden_tbin as ckt
+
+          HARD_QUESTIONS = [
+              ("Sanity", "Who are you?"),
+              ("Science", "Explain why the sky is blue in one simple sentence."),
+              ("Grammar", "Fix the grammar: He go to school every day and don't like reading."),
+              ("Logic", "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?"),
+              ("Logic", "All roses are flowers. Some flowers fade quickly. Does it follow that some roses fade quickly? Explain briefly."),
+              ("Math", "What is 25% of 200, plus 15?"),
+              ("Math", "Solve for x: 3x + 5 = 20"),
+              ("Math", "A right triangle has legs of length 3 and 4. What is the length of the hypotenuse?"),
+              ("Math", "What is the derivative of f(x) = x^3 + 2x?"),
+              ("Math", "If a train travels 60 mph for 2.5 hours, how far does it travel?"),
+              ("Python", "Write a Python function to reverse a string without using slicing [::-1]."),
+              ("Python", "Write a Python function for binary search on a sorted list."),
+              ("Python", "Write a Python function to check if a number is prime."),
+          ]
+
+          def distinct_ngram_ratio(text: str, n: int = 3) -> float:
+              toks = text.split()
+              if len(toks) < n:
+                  return 1.0 if toks else 0.0
+              grams = [tuple(toks[i:i+n]) for i in range(len(toks) - n + 1)]
+              return round(len(set(grams)) / max(len(grams), 1), 3)
+
+          def inspect_tbin(path: Path) -> dict:
+              info = {"path": str(path), "exists": path.exists()}
+              if not path.exists():
+                  return info
+              info["size_bytes"] = path.stat().st_size
+              info["size_mb"] = round(path.stat().st_size / (1024 * 1024), 3)
+              try:
+                  with TBinReader(path, verify_header=True) as r:
+                      info["metadata"] = {k: v for k, v in r.metadata.items() if k != "tokenizer"}
+                      names = r.tensor_names()
+                      info["tensor_count"] = len(names)
+                      info["has_embedded_tokenizer"] = "__tokenizer__.json" in names
+                      info["sample_tensors"] = names[:8]
+                      v = r.verify(check_data=True)
+                      info["crc32c_ok"] = bool(v.get("ok", False))
+              except Exception as e:
+                  info["inspect_error"] = str(e)
+              return info
+
+          def summarize_metrics(metrics_path: Path) -> dict:
+              if not metrics_path.exists():
+                  return {"exists": False}
+              lines = [l.strip() for l in metrics_path.read_text(encoding="utf-8", errors="ignore").splitlines() if l.strip()]
+              if not lines:
+                  return {"exists": True, "rows": 0}
+              parsed = []
+              for l in lines:
+                  try:
+                      parsed.append(json.loads(l))
+                  except Exception:
+                      pass
+              if not parsed:
+                  return {"exists": True, "raw_tail": lines[-5:]}
+              last = parsed[-1]
+              val_rows = [r for r in parsed if "val_loss" in r]
+              best_val = min(val_rows, key=lambda r: r["val_loss"]) if val_rows else None
+              train_starts = [r for r in parsed if r.get("event") == "train_start"]
+              return {
+                  "exists": True,
+                  "rows": len(parsed),
+                  "last_event": last,
+                  "first_train_start": train_starts[0] if train_starts else None,
+                  "best_val": best_val,
+                  "last_val": val_rows[-1] if val_rows else None,
+              }
+
+          def eval_tbin(label: str, path: Path) -> dict:
+              res = {"label": label, "inspect": inspect_tbin(path)}
+              if not path.exists():
+                  return res
+              try:
+                  t0 = time.perf_counter()
+                  model, meta, tok = ckt.load_model(path, verify=True, engine="cpp")
+                  load_ms = (time.perf_counter() - t0) * 1000.0
+                  t0b = time.perf_counter()
+                  _, _, _ = ckt.load_model(path, verify=False, engine="cpp")
+                  load_ms_noverify = (time.perf_counter() - t0b) * 1000.0
+
+                  rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2)
+                  # Speed bench
+                  pids = list(range(10, 50))
+                  _ = model.generate(pids[:8], max_new_tokens=2, temperature=0.0, seed=42)
+                  bench = {}
+                  for n_tok in (80, 160):
+                      tb = time.perf_counter()
+                      g = model.generate(pids, max_new_tokens=n_tok, temperature=0.7, seed=42)
+                      dt = time.perf_counter() - tb
+                      bench[f"gen_{n_tok}"] = {
+                          "gen_tokens": len(g),
+                          "elapsed_s": round(dt, 4),
+                          "tok_per_s": round(len(g) / max(dt, 1e-9), 2),
+                      }
+                  res["efficiency"] = {
+                      "engine": model.engine_name,
+                      "load_ms_verified": round(load_ms, 1),
+                      "load_ms_noverify": round(load_ms_noverify, 1),
+                      "peak_rss_mb": rss_mb,
+                      "size_mb": res["inspect"].get("size_mb"),
+                      "bench": bench,
+                  }
+
+                  if tok is None:
+                      res["eval_error"] = "No embedded __tokenizer__.json in .tbin"
+                      return res
+
+                  qa = []
+                  total_gen_toks = 0
+                  total_gen_s = 0.0
+                  for cat, q in HARD_QUESTIONS:
+                      full_p = f"<|user|>\n{q}\n<|assistant|>\n"
+                      q_pids = tok.encode(full_p)
+                      tq = time.perf_counter()
+                      gids = model.generate(q_pids, max_new_tokens=96, temperature=0.35, top_k=40, top_p=0.9, repetition_penalty=1.15, no_repeat_ngram=3, seed=42)
+                      dt_q = time.perf_counter() - tq
+                      raw_out = tok.decode(gids)
+                      out = raw_out.split("<|end|>", 1)[0].strip() if "<|end|>" in raw_out else raw_out.strip()
+                      total_gen_toks += len(gids)
+                      total_gen_s += dt_q
+                      qa.append({
+                          "category": cat,
+                          "question": q,
+                          "answer": out,
+                          "gen_tokens": len(gids),
+                          "elapsed_ms": round(dt_q * 1000.0, 1),
+                          "tok_per_s": round(len(gids) / max(dt_q, 1e-9), 2),
+                          "distinct_3gram": distinct_ngram_ratio(out, 3),
+                      })
+                  res["qa"] = qa
+                  res["qa_summary"] = {
+                      "total_questions": len(qa),
+                      "total_gen_tokens": total_gen_toks,
+                      "total_elapsed_s": round(total_gen_s, 3),
+                      "avg_tok_per_s": round(total_gen_toks / max(total_gen_s, 1e-9), 2),
+                      "avg_distinct_3gram": round(sum(x["distinct_3gram"] for x in qa) / max(len(qa), 1), 3),
+                  }
+              except Exception as e:
+                  res["eval_error"] = repr(e)
+              return res
+
+          report = {
+              "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "models": {},
+              "training_metrics": {},
+          }
+
+          # 1. Committed kaden-mini-1.3-10m-q4.tbin
+          report["models"]["committed_1_3_q4_tbin"] = eval_tbin(
+              "committed kaden-mini-1.3-10m-q4.tbin",
+              Path("kaden-mini-1.3-10m-q4.tbin"),
+          )
+
+          # 2. Check downloaded train250m artifact metrics & export if last.pt exists
+          art_250 = Path("/tmp/artifacts/train250m")
+          metrics_250 = list(art_250.rglob("train_metrics.jsonl"))
+          if metrics_250:
+              report["training_metrics"]["train_250m_run_53053209997"] = summarize_metrics(metrics_250[0])
+          pt_250 = list(art_250.rglob("last.pt"))
+          tok_250 = list(art_250.rglob("tokenizer.json"))
+          if pt_250:
+              out_250 = Path("/tmp/kaden-250m-exported-q4.tbin")
+              cmd = [
+                  sys.executable, "scripts/export_pytorch_to_tbin.py",
+                  "--ckpt", str(pt_250[0]),
+                  "--config", "configs/tiers/03_10m.yaml",
+                  "--out", str(out_250),
+                  "--quant", "q4_0",
+              ]
+              if tok_250:
+                  cmd += ["--tokenizer", str(tok_250[0])]
+              p = subprocess.run(cmd, capture_output=True, text=True)
+              report["training_metrics"]["export_250m_rc"] = p.returncode
+              if p.returncode != 0:
+                  report["training_metrics"]["export_250m_err"] = (p.stderr or p.stdout)[-1000:]
+              elif out_250.exists():
+                  report["models"]["train_250m_artifact_q4_tbin"] = eval_tbin(
+                      "train-and-test.yml 250M-plan artifact (run 53053209997)",
+                      out_250,
+                  )
+
+          # 3. Check downloaded kaden18k artifact
+          art_18k = Path("/tmp/artifacts/kaden18k")
+          metrics_18k = list(art_18k.rglob("train_metrics.jsonl"))
+          if metrics_18k:
+              report["training_metrics"]["kaden_18k_run_53057690335"] = summarize_metrics(metrics_18k[0])
+          tbins_18k = list(art_18k.rglob("*.tbin"))
+          if tbins_18k:
+              report["models"]["kaden_18k_artifact_q4_tbin"] = eval_tbin(
+                  "kaden-10m-q4-tbin.yml 18k artifact (run 53057690335)",
+                  tbins_18k[0],
+              )
+
+          out_dir = Path("reports")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          (out_dir / "eval_250m_hard.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+          # Also write a compact human-readable markdown report
+          md = ["# Kaden Mini Hard-Question & Efficiency Evaluation", "", f"- Timestamp: `{report['timestamp_utc']}`", ""]
+          for k, m in report["models"].items():
+              md.append(f"## {m.get('label', k)}")
+              ins = m.get("inspect", {})
+              meta = ins.get("metadata", {})
+              md.append(f"- Size: `{ins.get('size_mb')}` MB | CRC32C OK: `{ins.get('crc32c_ok')}` | Step: `{meta.get('training.step')}` | Params: `{meta.get('tbin.param_count')}` | Quant: `{meta.get('tbin.quant_mode')}`")
+              eff = m.get("efficiency", {})
+              if eff:
+                  b80 = eff.get("bench", {}).get("gen_80", {})
+                  b160 = eff.get("bench", {}).get("gen_160", {})
+                  md.append(f"- Engine: `{eff.get('engine')}` | Load: `{eff.get('load_ms_verified')}` ms (CRC) / `{eff.get('load_ms_noverify')}` ms (no-CRC) | Peak RSS: `{eff.get('peak_rss_mb')}` MB")
+                  md.append(f"- Speed: gen=80 `{b80.get('tok_per_s')}` tok/s | gen=160 `{b160.get('tok_per_s')}` tok/s")
+              if m.get("eval_error"):
+                  md.append(f"- **Error:** `{m['eval_error']}`")
+              for item in m.get("qa", []):
+                  md.append(f"\n### [{item['category']}] {item['question']}")
+                  md.append(f"> {item['answer'].replace(chr(10), ' ')}")
+                  md.append(f"- `{item['gen_tokens']}` tok in `{item['elapsed_ms']}` ms (`{item['tok_per_s']}` tok/s) | distinct-3gram `{item['distinct_3gram']}`")
+              md.append("")
+          (out_dir / "eval_250m_hard.md").write_text("\n".join(md), encoding="utf-8")
+          print("Wrote reports/eval_250m_hard.json and reports/eval_250m_hard.md")
+          PY
+
+      - name: Commit evaluation report to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kaden-mini/reports/eval_250m_hard.json kaden-mini/reports/eval_250m_hard.md
+          git commit -m "Add hard-question & efficiency eval report for 250M-plan and 18k models [skip ci]" || echo "No changes"
+          git push
+
+      - name: Upload evaluation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-250m-hard-${{ github.run_id }}
+          path: kaden-mini/reports/eval_250m_hard.*
