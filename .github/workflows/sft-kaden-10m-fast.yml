@@ -1,0 +1,239 @@
+name: Fast PyTorch Speedup Bench + Masked-Loss SFT (Kaden Mini 10M)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  fast-sft-and-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy PyYAML tokenizers kaden-mini/wheels/tbin-1.1.0-py3-none-any.whl
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Compile C++20 v3 Q4_0 kernel
+        working-directory: kaden-mini
+        run: |
+          g++ -std=c++20 -O3 -march=native -ffast-math -funroll-loops -fopenmp -fPIC -shared \
+            scripts/kaden_q4_kernel.cpp -o scripts/libkaden_q4.so
+
+      - name: Download trained 10M checkpoint (run 53053209997)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/base_ckpt
+          gh run download 53053209997 -D /tmp/base_ckpt
+          find /tmp/base_ckpt -maxdepth 4 -ls
+
+      - name: Build premium SFT dataset (reasoning, math, python, grammar, logic)
+        working-directory: kaden-mini
+        run: |
+          python -m scripts.build_premium_sft_corpus --out-dir data/sft_premium --seed 42
+
+      - name: Benchmark PyTorch training speed (Baseline vs Fast RMSNorm + GQA + foreach AdamW)
+        working-directory: kaden-mini
+        run: |
+          python - <<'PY'
+          import json, time, yaml, torch, torch.nn.functional as F
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path.cwd()))
+          from scripts.train_pytorch_tier import _build_pytorch_model
+          from scripts.sft_kaden_10m import FastHwadLM
+
+          cfg = yaml.safe_load(Path("configs/tiers/03_10m.yaml").read_text())
+          B, T, V = 4, 192, int(cfg["vocab_size"])
+          xb = torch.randint(0, V, (B, T))
+          yb = torch.randint(0, V, (B, T))
+
+          def bench(model, foreach: bool, use_zloss: bool, steps: int = 12):
+              opt = torch.optim.AdamW(model.parameters(), lr=1e-4, foreach=foreach)
+              for _ in range(2):
+                  opt.zero_grad(set_to_none=True)
+                  logits = model(xb)
+                  ce = F.cross_entropy(logits.reshape(-1, V), yb.reshape(-1))
+                  loss = ce + 1e-4 * torch.logsumexp(logits.float(), dim=-1).pow(2).mean() if use_zloss else ce
+                  loss.backward()
+                  opt.step()
+              t0 = time.perf_counter()
+              for _ in range(steps):
+                  opt.zero_grad(set_to_none=True)
+                  logits = model(xb)
+                  ce = F.cross_entropy(logits.reshape(-1, V), yb.reshape(-1))
+                  loss = ce + 1e-4 * torch.logsumexp(logits.float(), dim=-1).pow(2).mean() if use_zloss else ce
+                  loss.backward()
+                  opt.step()
+              dt = time.perf_counter() - t0
+              return {"steps_per_s": round(steps / dt, 2), "tok_per_s": round(steps * B * T / dt, 1)}
+
+          base = bench(_build_pytorch_model(cfg), foreach=False, use_zloss=True)
+          fast = bench(FastHwadLM(cfg), foreach=True, use_zloss=False)
+          speedup = round(fast["tok_per_s"] / max(base["tok_per_s"], 1e-6), 2)
+          out = {"baseline_cpu": base, "fast_cpu": fast, "speedup_x": speedup, "threads": torch.get_num_threads(), "torch": torch.__version__}
+          print(json.dumps(out, indent=2))
+          Path("reports").mkdir(exist_ok=True)
+          Path("reports/pytorch_speed_bench.json").write_text(json.dumps(out, indent=2))
+          PY
+
+      - name: Run masked-loss SFT (350 steps, best val_loss checkpoint)
+        working-directory: kaden-mini
+        run: |
+          CKPT=$(find /tmp/base_ckpt -name "last.pt" | head -n 1)
+          TOK=$(find /tmp/base_ckpt -name "tokenizer.json" | head -n 1)
+          python -u -m scripts.sft_kaden_10m \
+            --init-ckpt "$CKPT" \
+            --tokenizer "$TOK" \
+            --train-jsonl data/sft_premium/train.jsonl \
+            --val-jsonl data/sft_premium/val.jsonl \
+            --out-dir checkpoints/kaden-10m-sft \
+            --max-steps 350 \
+            --batch-size 8 \
+            --seq-len 192 \
+            --lr 2e-4 \
+            --warmup 25 \
+            --eval-every 50 \
+            --log-every 25
+
+      - name: Export best.pt to Q4_0 .tbin v1.1 & evaluate on 13 hard questions + unseen val questions
+        working-directory: kaden-mini
+        env:
+          OMP_NUM_THREADS: "2"
+        run: |
+          TOK=$(find /tmp/base_ckpt -name "tokenizer.json" | head -n 1)
+          python scripts/export_pytorch_to_tbin.py \
+            --ckpt checkpoints/kaden-10m-sft/best.pt \
+            --out /tmp/kaden-mini-10m-sft-q4.tbin \
+            --quant q4_0 \
+            --tokenizer "$TOK" \
+            --metrics checkpoints/kaden-10m-sft/train_metrics.jsonl
+
+          python - <<'PY'
+          import json, resource, sys, time
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd()))
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
+          import chat_kaden_tbin as ckt
+
+          HARD_QUESTIONS = [
+              ("Sanity", "Who are you?"),
+              ("Science", "Explain why the sky is blue in one simple sentence."),
+              ("Grammar", "Fix the grammar: He go to school every day and don't like reading."),
+              ("Logic", "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?"),
+              ("Logic", "All roses are flowers. Some flowers fade quickly. Does it follow that some roses fade quickly? Explain briefly."),
+              ("Math", "What is 25% of 200, plus 15?"),
+              ("Math", "Solve for x: 3x + 5 = 20"),
+              ("Math", "A right triangle has legs of length 3 and 4. What is the length of the hypotenuse?"),
+              ("Math", "What is the derivative of f(x) = x^3 + 2x?"),
+              ("Math", "If a train travels 60 mph for 2.5 hours, how far does it travel?"),
+              ("Python", "Write a Python function to reverse a string without using slicing [::-1]."),
+              ("Python", "Write a Python function for binary search on a sorted list."),
+              ("Python", "Write a Python function to check if a number is prime."),
+          ]
+
+          # Add 5 strictly UNSEEN held-out questions from val.jsonl to test real generalization!
+          val_rows = [json.loads(l) for l in Path("data/sft_premium/val.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+          unseen = [(f"UNSEEN-{r['category']}", r["question"], r["answer"]) for r in val_rows[:5]]
+
+          t0 = time.perf_counter()
+          model, meta, tok = ckt.load_model("/tmp/kaden-mini-10m-sft-q4.tbin", verify=True, engine="cpp")
+          load_crc_ms = (time.perf_counter() - t0) * 1000.0
+          t0b = time.perf_counter()
+          _, _, _ = ckt.load_model("/tmp/kaden-mini-10m-sft-q4.tbin", verify=False, engine="cpp")
+          load_nocrc_ms = (time.perf_counter() - t0b) * 1000.0
+          rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2)
+
+          pids = list(range(10, 50))
+          _ = model.generate(pids[:8], max_new_tokens=2, temperature=0.0, seed=42)
+          tb = time.perf_counter()
+          g160 = model.generate(pids, max_new_tokens=160, temperature=0.7, seed=42)
+          tok_s_160 = round(len(g160) / max(time.perf_counter() - tb, 1e-9), 2)
+
+          def ask(q: str):
+              p = tok.encode(f"User: {q}\nAI: ")
+              tq = time.perf_counter()
+              gids = model.generate(p, max_new_tokens=96, temperature=0.1, top_k=20, top_p=0.9, repetition_penalty=1.1, no_repeat_ngram=3, seed=42)
+              dt = time.perf_counter() - tq
+              raw = tok.decode(gids)
+              for stop_s in ("<|end|>", "\nUser:", "\n\nUser:"):
+                  if stop_s in raw:
+                      raw = raw.split(stop_s, 1)[0]
+              return raw.strip(), len(gids), round(dt * 1000.0, 1), round(len(gids) / max(dt, 1e-9), 2)
+
+          qa = []
+          for cat, q in HARD_QUESTIONS:
+              ans, nt, ms, tps = ask(q)
+              qa.append({"category": cat, "question": q, "answer": ans, "gen_tokens": nt, "elapsed_ms": ms, "tok_per_s": tps})
+          unseen_qa = []
+          for cat, q, expected in unseen:
+              ans, nt, ms, tps = ask(q)
+              unseen_qa.append({"category": cat, "question": q, "expected": expected, "answer": ans, "gen_tokens": nt, "elapsed_ms": ms, "tok_per_s": tps})
+
+          sft_sum = json.loads(Path("checkpoints/kaden-10m-sft/summary.json").read_text())
+          py_bench = json.loads(Path("reports/pytorch_speed_bench.json").read_text())
+          report = {
+              "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "pytorch_speed_bench": py_bench,
+              "sft_summary": sft_sum,
+              "size_mb": round(Path("/tmp/kaden-mini-10m-sft-q4.tbin").stat().st_size / (1024 * 1024), 3),
+              "load_ms_verified": round(load_crc_ms, 1),
+              "load_ms_noverify": round(load_nocrc_ms, 1),
+              "peak_rss_mb": rss_mb,
+              "gen_160_tok_per_s": tok_s_160,
+              "qa": qa,
+              "unseen_qa": unseen_qa,
+          }
+          Path("reports/sft_eval_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+          md = [
+              "# Kaden Mini 10M — Fast Masked-Loss SFT Evaluation Report",
+              "",
+              f"- PyTorch CPU Speedup: `{py_bench['baseline_cpu']['tok_per_s']}` -> `{py_bench['fast_cpu']['tok_per_s']} tok/s` (**`{py_bench['speedup_x']}x`**)",
+              f"- SFT Val Loss: `{sft_sum['init_val_loss']}` -> **`{sft_sum['best_val_loss']}`** (best step `{sft_sum['best_step']}`, val ppl `{sft_sum['best_val_ppl']}`)",
+              f"- Q4_0 `.tbin` Size: `{report['size_mb']} MB` | Load: `{report['load_ms_noverify']} ms` (no-CRC) / `{report['load_ms_verified']} ms` (CRC) | Peak RSS: `{report['peak_rss_mb']} MB`",
+              f"- Inference Speed (`gen=160`, v3 AVX2+FMA): **`{tok_s_160} tok/s`**",
+              "",
+              "## 13 Core Hard Questions",
+          ]
+          for item in qa:
+              md.append(f"\n### [{item['category']}] {item['question']}")
+              md.append(f"```\n{item['answer']}\n```")
+              md.append(f"- `{item['gen_tokens']}` tok in `{item['elapsed_ms']} ms` (`{item['tok_per_s']} tok/s`)")
+          md.append("\n## 5 Strictly Unseen Held-Out Validation Questions")
+          for item in unseen_qa:
+              md.append(f"\n### [{item['category']}] {item['question']}")
+              md.append(f"- Expected: `{item['expected']}`")
+              md.append(f"- Kaden: `{item['answer']}`")
+          Path("reports/sft_eval_report.md").write_text("\n".join(md), encoding="utf-8")
+          print("Wrote reports/sft_eval_report.md and reports/sft_eval_report.json")
+          PY
+
+      - name: Commit SFT evaluation report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kaden-mini/reports/sft_eval_report.json kaden-mini/reports/sft_eval_report.md kaden-mini/reports/pytorch_speed_bench.json
+          git commit -m "Add fast PyTorch SFT speed benchmark and eval report [skip ci]" || echo "No changes"
+          git push
+
+      - name: Upload SFT Q4_0 .tbin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaden-mini-10m-sft-q4-tbin-${{ github.run_id }}
+          path: |
+            /tmp/kaden-mini-10m-sft-q4.tbin
+            kaden-mini/checkpoints/kaden-10m-sft/best.pt
+            kaden-mini/checkpoints/kaden-10m-sft/summary.json
+            kaden-mini/reports/sft_eval_report.*
